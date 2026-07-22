@@ -1,0 +1,152 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/coin.gd" id="3_coin"]
+
+[sub_resource type="RectangleShape2D" id="shape_player"]
+size = Vector2(40, 56)
+
+[sub_resource type="RectangleShape2D" id="shape_ground"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="shape_platform"]
+size = Vector2(220, 32)
+
+[sub_resource type="CircleShape2D" id="shape_coin"]
+radius = 16.0
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(576, 620)
+
+[node name="GroundShape" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("shape_ground")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+color = Color(0.18, 0.4, 0.24, 1)
+polygon = PackedVector2Array(-1000, -40, 1000, -40, 1000, 40, -1000, 40)
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(360, 470)
+
+[node name="Platform1Shape" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("shape_platform")
+
+[node name="Platform1Visual" type="Polygon2D" parent="Platform1"]
+color = Color(0.35, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-110, -16, 110, -16, 110, 16, -110, 16)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(720, 380)
+
+[node name="Platform2Shape" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("shape_platform")
+
+[node name="Platform2Visual" type="Polygon2D" parent="Platform2"]
+color = Color(0.35, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-110, -16, 110, -16, 110, 16, -110, 16)
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(980, 300)
+
+[node name="Platform3Shape" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("shape_platform")
+
+[node name="Platform3Visual" type="Polygon2D" parent="Platform3"]
+color = Color(0.35, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-110, -16, 110, -16, 110, 16, -110, 16)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(150, 500)
+script = ExtResource("2_player")
+
+[node name="PlayerShape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("shape_player")
+
+[node name="PlayerVisual" type="Polygon2D" parent="Player"]
+color = Color(0.29, 0.56, 0.89, 1)
+polygon = PackedVector2Array(-20, -28, 20, -28, 20, 28, -20, 28)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" type="Area2D" parent="Coins"]
+position = Vector2(360, 430)
+script = ExtResource("3_coin")
+
+[node name="Coin1Shape" type="CollisionShape2D" parent="Coins/Coin1"]
+shape = SubResource("shape_coin")
+
+[node name="Coin1Visual" type="Polygon2D" parent="Coins/Coin1"]
+color = Color(1, 0.84, 0.1, 1)
+polygon = PackedVector2Array(0, -14, 14, 0, 0, 14, -14, 0)
+
+[node name="Coin2" type="Area2D" parent="Coins"]
+position = Vector2(720, 340)
+script = ExtResource("3_coin")
+
+[node name="Coin2Shape" type="CollisionShape2D" parent="Coins/Coin2"]
+shape = SubResource("shape_coin")
+
+[node name="Coin2Visual" type="Polygon2D" parent="Coins/Coin2"]
+color = Color(1, 0.84, 0.1, 1)
+polygon = PackedVector2Array(0, -14, 14, 0, 0, 14, -14, 0)
+
+[node name="Coin3" type="Area2D" parent="Coins"]
+position = Vector2(980, 260)
+script = ExtResource("3_coin")
+
+[node name="Coin3Shape" type="CollisionShape2D" parent="Coins/Coin3"]
+shape = SubResource("shape_coin")
+
+[node name="Coin3Visual" type="Polygon2D" parent="Coins/Coin3"]
+color = Color(1, 0.84, 0.1, 1)
+polygon = PackedVector2Array(0, -14, 14, 0, 0, 14, -14, 0)
+
+[node name="Coin4" type="Area2D" parent="Coins"]
+position = Vector2(576, 540)
+script = ExtResource("3_coin")
+
+[node name="Coin4Shape" type="CollisionShape2D" parent="Coins/Coin4"]
+shape = SubResource("shape_coin")
+
+[node name="Coin4Visual" type="Polygon2D" parent="Coins/Coin4"]
+color = Color(1, 0.84, 0.1, 1)
+polygon = PackedVector2Array(0, -14, 14, 0, 0, 14, -14, 0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Pièces : 0 / 0"
+
+[node name="MessageLabel" type="Label" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -30.0
+offset_right = 260.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.95, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Gagné !"
+

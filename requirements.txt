@@ -1,0 +1,12 @@
+# Le coeur de MxSystem n'a AUCUNE dépendance obligatoire : il fonctionne avec
+# la bibliothèque standard de Python (>= 3.9), y compris le client Ollama local
+# (via urllib) et le générateur hors-ligne déterministe.
+#
+# Dépendances FACULTATIVES, uniquement si vous voulez utiliser un LLM cloud :
+#
+#   pip install anthropic     # fournisseur Claude (API)
+#   pip install openai        # fournisseur OpenAI (API)
+#
+# Pour développer / lancer les tests :
+#
+#   pip install pytest

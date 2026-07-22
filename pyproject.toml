@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mxsystem-game-creator-ai"
+version = "0.1.0"
+description = "IA locale qui génère des jeux 2D/3D jouables pour Godot, Unity et Unreal à partir d'une simple description."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "MxSystem" }]
+keywords = ["ai", "gamedev", "godot", "unity", "unreal", "ollama", "local-llm", "code-generation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Code Generators",
+]
+
+# Le coeur du projet ne dépend d'AUCUNE librairie externe.
+# Tout fonctionne avec la bibliothèque standard de Python (mode hors-ligne + Ollama).
+dependencies = []
+
+[project.optional-dependencies]
+# Fournisseurs LLM cloud (facultatifs). Le mode local (Ollama) et le mode
+# hors-ligne déterministe n'en ont PAS besoin.
+anthropic = ["anthropic>=0.39"]
+openai = ["openai>=1.0"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/suno1maxx-dot/mxsystem-game-creator-ai"
+
+[project.scripts]
+mxsystem = "mxsystem.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mxsystem*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
