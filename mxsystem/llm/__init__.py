@@ -2,5 +2,6 @@
 
 from .base import LLMError, LLMProvider
 from .factory import get_provider
+from .router import ModelRouter
 
-__all__ = ["LLMProvider", "LLMError", "get_provider"]
+__all__ = ["LLMProvider", "LLMError", "get_provider", "ModelRouter"]

@@ -1,38 +1,43 @@
 # Feuille de route
 
-MxSystem v0.1 pose des fondations solides : un pipeline *description → jeu jouable*
-qui marche toujours, en local. Voici ce qui peut suivre.
+## ✅ v0.1 — Niveau 1 : génération directe
+- Pipeline *description → jeu jouable*, local et hors-ligne.
+- Godot (2D plateforme/vue de dessus, 3D collecte) — jouable immédiatement.
+- Unity (C# + scène auto-construite), Unreal (squelette C++).
+- Fournisseurs Ollama (local) + Anthropic (cloud).
 
-## ✅ v0.1 (actuel)
-- Pipeline complet : parsing heuristique + LLM optionnel + génération.
-- Fournisseur **local Ollama** (urllib pur) + cloud Anthropic (optionnel).
-- **Godot** : 2D plateforme, 2D vue de dessus, 3D collecte — jouable immédiatement.
-- **Unity** : scripts C# + scène auto-construite (2D & 3D).
-- **Unreal** : squelette C++ (GameMode + Character + Coin).
-- CLI (`generate`, `demo`, `doctor`, `models`, `engines`) + tests.
+## ✅ v0.2 — Niveaux 2 & 3 : équipe d'agents + Autopilot
+- **13 agents spécialisés** qui collaborent via un tableau partagé.
+- **Mode Autopilot** : planifie → découpe → distribue → build → teste → corrige →
+  rapport (`AUTOPILOT_REPORT.md`).
+- **Multi-modèles** : Ollama, OpenAI (+ compatibles locaux : LM Studio, vLLM…),
+  Anthropic ; **un modèle par agent** via `ModelRouter`.
+- **Mémoire projet** (`.mxsystem/memory.json`) pour la cohérence.
+- **Historique** avec **undo/redo** (snapshots).
+- **Pont Unreal** : génération de scripts Python éditeur (`unreal.*`) + client
+  HTTP Remote Control pour agir dans l'éditeur.
 
-## 🔜 Prochaines étapes réalistes
-- **Nouveaux archétypes Godot** : shooter 2D (space invaders), endless runner,
-  casse-briques, snake.
-- **Ennemis & dégâts** : composant ennemi générique, barre de vie, game over.
-- **Niveaux LLM** : laisser le modèle proposer la disposition (plateformes/pièces)
-  sous forme de JSON, converti en scène de façon validée.
-- **Boucle de raffinement** : `mxsystem refine <projet> "ajoute un double saut"`
-  pour modifier un jeu existant.
-- **Sons & musique** : générer des bruitages simples (ex : synthèse) et les brancher.
-- **Godot headless** : si le binaire Godot est présent, lancer
-  `godot --headless --check` pour valider automatiquement les scènes.
+## 🔜 Prochaines étapes
+- **Google Gemini** et autres fournisseurs cloud.
+- **Compilation réelle** quand l'outillage est présent : `godot --headless`
+  pour importer/valider les scènes, `dotnet build` pour Unity, build UE.
+- **Boucle de correction pilotée par LLM** : quand un test échoue, l'agent
+  « Correcteur de bugs » propose et applique un patch, puis on re-teste.
+- **Compréhension du projet Unreal** : lecture du code C++, des Blueprints
+  (via l'API `unreal`) et des assets pour éviter les incohérences.
+- **Nouveaux archétypes** : shooter 2D, endless runner, casse-briques, snake,
+  + ennemis et niveaux multiples pour tous les moteurs.
+- **Raffinement conversationnel** : `mxsystem refine <projet> "ajoute un double saut"`
+  (l'équipe modifie un projet existant en s'appuyant sur la mémoire).
 
 ## 🌟 Plus tard
-- **Unity/Unreal plus riches** : ennemis, HUD uGUI/UMG, plusieurs niveaux.
+- **Assets générés** (sons par synthèse, tuiles, palettes).
 - **Export web** (Godot HTML5) automatisé.
-- **Interface graphique** légère (au-delà du CLI).
-- **Bibliothèque d'assets** : formes, palettes, tuiles réutilisables.
+- **Interface graphique** (au-delà du CLI) avec bouton « Build » et validation
+  des grandes décisions.
 - **Modèles fine-tunés** pour le game design local.
 
 ## Philosophie
-Chaque ajout doit respecter la règle d'or : **ne jamais casser la garantie
-« ça produit un jeu jouable, même hors-ligne »**. Le LLM enrichit, il ne bloque
-jamais.
-
-*Une idée ? Une envie de contribuer ? Ouvre une issue ou une pull request.*
+Règle d'or, à chaque ajout : **ne jamais casser la garantie « ça produit un jeu
+jouable, testé, même hors-ligne »**. Les LLM enrichissent ; ils ne bloquent
+jamais. Le déterminisme reste le filet de sécurité.

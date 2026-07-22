@@ -60,13 +60,22 @@ class EngineGenerator(ABC):
     # -- Écriture disque --------------------------------------------------- #
 
     def generate(self, spec: GameSpec, out_dir) -> GeneratedProject:
+        """Construit puis écrit le projet (raccourci build_files + write)."""
+        files = self.build_files(spec)
+        return self.write(spec, out_dir, files)
+
+    def write(self, spec: GameSpec, out_dir, files: Dict[str, str]) -> GeneratedProject:
+        """Écrit sur le disque un ensemble de fichiers déjà construits.
+
+        Séparé de `build_files` pour permettre à l'Autopilot de valider les
+        fichiers (tests) avant/après écriture sans régénérer inutilement.
+        """
         if spec.dimension not in self.supported_dimensions:
             raise ValueError(
                 f"{self.engine.value} ne gère pas encore la dimension "
                 f"{spec.dimension.value} dans cette version."
             )
         root = Path(out_dir) / spec.slug
-        files = self.build_files(spec)
         written: List[str] = []
         for rel_path, content in files.items():
             dest = root / rel_path

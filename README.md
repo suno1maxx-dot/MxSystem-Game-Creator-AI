@@ -1,29 +1,39 @@
 # 🎮 MxSystem Game Creator AI
 
-**Ton IA locale qui crée des jeux 2D et 3D pour Godot, Unity et Unreal — à partir d'une simple phrase.**
+**Une équipe d'agents IA locale qui crée des jeux 2D et 3D pour Godot, Unity et Unreal — à partir d'une simple phrase.**
 
-Décris ton jeu en français (ou en anglais), MxSystem génère un **projet complet et
-jouable**. Tout fonctionne **en local** : soit avec un modèle IA sur ta machine
-(Ollama), soit **100 % hors-ligne** grâce à des générateurs déterministes intégrés.
+Trois niveaux, une même promesse : **tout tourne en local**, et **ça produit
+toujours un jeu jouable** — même 100 % hors-ligne, sans aucun modèle installé.
 
 ```bash
-python -m mxsystem generate "un jeu de plateforme 2D avec des pièces à ramasser"
-# → un projet Godot prêt à ouvrir : F5 et tu joues.
+# Niveau 1 — une IA génère un jeu
+mxsystem generate "un jeu de plateforme 2D avec des pièces"
+
+# Niveau 2 — une équipe de 13 agents spécialisés
+mxsystem team "un jeu 3D de collecte"
+
+# Niveau 3 — Autopilot : plan → agents → build → tests → correction → rapport
+mxsystem autopilot "Crée un jeu de survie coopératif"
 ```
 
 ---
 
 ## ✨ Points clés
 
-- 🧠 **Local d'abord** — aucun cloud obligatoire, aucune clé d'API, aucune donnée
-  envoyée. Utilise **Ollama** pour un modèle IA sur ta machine.
-- 🔌 **Marche toujours, même sans IA** — un moteur déterministe garantit un jeu
-  jouable, hors-ligne, sans le moindre modèle installé.
-- 📦 **Zéro dépendance** pour le cœur — que la bibliothèque standard de Python.
-- 🕹️ **3 moteurs** — Godot (2D & 3D, jouable immédiatement), Unity (C# + scène
-  auto-construite), Unreal (squelette C++).
-- 🧩 **2D & 3D** — plateforme, vue de dessus, collecte…
-- ✅ **Testé** — suite de tests qui valide la structure des projets générés.
+- 🧠 **Local d'abord** — Ollama ou serveur compatible OpenAI (LM Studio, vLLM…)
+  sur ta machine. Aucune donnée envoyée, aucune clé obligatoire.
+- 🔌 **Marche toujours, même sans IA** — générateurs déterministes : un jeu
+  jouable et testé, hors-ligne.
+- 👥 **Niveau 2 — Équipe d'agents** : 13 rôles (Game Designer, Architecte,
+  Programmeur, UI, World Builder, QA, Bug Fixer…) qui **collaborent**.
+- 🚀 **Niveau 3 — Autopilot** : planifie, distribue, génère, **teste**, corrige,
+  et produit un **rapport**.
+- 🧩 **Multi-modèles** — Ollama, OpenAI (+ locaux), Anthropic — **un modèle par agent**.
+- 🧠 **Mémoire projet** + **historique undo/redo**.
+- 🟥 **Pont Unreal** — génère de vrais **scripts Python éditeur** (`unreal.*`) et
+  peut les **exécuter dans un éditeur ouvert** (Remote Control).
+- 📦 **Zéro dépendance** pour le cœur (bibliothèque standard de Python).
+- ✅ **53 tests** qui valident la structure des projets générés.
 
 ---
 
@@ -34,59 +44,69 @@ Il te faut **Python 3.9+**. C'est tout pour commencer.
 ```bash
 git clone https://github.com/suno1maxx-dot/mxsystem-game-creator-ai.git
 cd mxsystem-game-creator-ai
-
-# Aucune dépendance à installer pour le cœur + Godot + Ollama :
-python -m mxsystem doctor      # vérifie ton environnement
-
-# (facultatif) installation en tant que commande "mxsystem" :
-pip install -e .
+python -m mxsystem doctor      # vérifie l'environnement
+pip install -e .               # (facultatif) installe la commande "mxsystem"
 ```
 
-Pour **ouvrir les jeux générés**, installe le moteur voulu :
-- **Godot 4.3+** : https://godotengine.org (gratuit, léger, recommandé pour débuter)
-- **Unity 2021+** : https://unity.com
-- **Unreal Engine 5** : https://www.unrealengine.com
+Pour **ouvrir les jeux générés** : [Godot 4.3+](https://godotengine.org)
+(recommandé), [Unity 2021+](https://unity.com) ou
+[Unreal Engine 5](https://www.unrealengine.com).
 
 ---
 
-## 🏁 Démarrage rapide
+## 🏁 Les trois niveaux
 
+### Niveau 1 — Génération directe
 ```bash
-# 1) Génère un jeu (mode auto : IA locale si dispo, sinon déterministe)
-python -m mxsystem generate "un platformer 2D avec des pièces et du saut"
-
-# 2) Un dossier ./output/MxPlatformer2D/ est créé.
-#    Ouvre-le dans Godot (« Importer » → project.godot) et appuie sur F5.
+mxsystem generate "un platformer 2D avec des pièces et du saut"
+# → ./output/MxPlatformer2D/  →  ouvre dans Godot, F5, tu joues.
 ```
 
-Génère une **série de démos** d'un coup :
-
+### Niveau 2 — Équipe d'agents IA
+13 agents spécialisés échangent via un **tableau partagé**, chacun s'appuyant sur
+le travail des précédents (plan → design → build → qa → docs).
 ```bash
-python -m mxsystem demo        # crée plusieurs jeux Godot dans ./output/
+mxsystem agents                        # voir l'équipe
+mxsystem team "un jeu 3D de collecte"  # les faire travailler
 ```
+Détails : [`docs/AGENTS.md`](docs/AGENTS.md).
+
+### Niveau 3 — Autopilot
+Tu écris une phrase, l'IA fait tout le reste et te rend un rapport.
+```bash
+mxsystem autopilot "Crée un jeu de survie coopératif"
+mxsystem autopilot "un jeu de course 3D" -e unreal -d 3d
+```
+```
+🧭 planifie → ✂️ découpe → 👥 agents → 🏗️ build → 🧪 teste → 🐞 corrige → 📚 rapport
+```
+Un `AUTOPILOT_REPORT.md` est écrit dans le projet ([exemple](examples/AutopilotUnreal3D/AUTOPILOT_REPORT.md)).
+Détails : [`docs/AUTOPILOT.md`](docs/AUTOPILOT.md).
 
 ---
 
-## 🧠 Utiliser ton IA en local (Ollama)
+## 🧠 Modèles IA (local & cloud)
 
-Pour que MxSystem *comprenne* mieux tes descriptions et rédige des documents de
-game design, branche un modèle local via [Ollama](https://ollama.com) :
+Local d'abord, cloud facultatif, **un modèle par agent** si tu veux.
 
 ```bash
-# 1) Installe Ollama (https://ollama.com), puis télécharge un modèle de code :
-ollama pull qwen2.5-coder:7b       # bon compromis
-# ou plus léger :  ollama pull qwen2.5-coder:1.5b
-# ou :             ollama pull deepseek-coder:6.7b
+# Local (Ollama) :
+ollama pull qwen2.5-coder:7b
+mxsystem autopilot "un rpg vue de dessus" -b ollama -m qwen2.5-coder:7b
 
-# 2) Génère en utilisant explicitement le modèle local :
-python -m mxsystem generate "un jeu 3D de collecte de pièces" -b ollama -m qwen2.5-coder:7b
+# Serveur local compatible OpenAI (LM Studio, vLLM…) :
+export OPENAI_BASE_URL="http://localhost:1234/v1"
+mxsystem autopilot "un shooter" -b local-openai
+
+# Cloud (facultatif) :
+export OPENAI_API_KEY=...     # -b openai
+export ANTHROPIC_API_KEY=...  # -b anthropic  (pip install anthropic)
+
+# Un modèle différent par agent :
+export MXSYSTEM_MODEL_CPP_PROGRAMMER="ollama:qwen2.5-coder:7b"
+export MXSYSTEM_MODEL_GAME_DESIGNER="anthropic:claude-sonnet-5"
 ```
-
-MxSystem détecte Ollama automatiquement (mode `auto`). Rien de tout ça n'est
-obligatoire : **sans Ollama, la génération reste complète et jouable**.
-
-> ☁️ *Option cloud (facultative)* : `pip install anthropic` puis
-> `export ANTHROPIC_API_KEY=...` pour utiliser l'API Claude via `-b anthropic`.
+Détails : [`docs/MODELS.md`](docs/MODELS.md). *(Sans aucun modèle : `-b offline`, 100 % déterministe.)*
 
 ---
 
@@ -94,31 +114,17 @@ obligatoire : **sans Ollama, la génération reste complète et jouable**.
 
 | Commande | Rôle |
 |---|---|
-| `mxsystem generate "<description>"` | Génère un jeu |
-| `mxsystem demo` | Génère des jeux de démonstration |
-| `mxsystem doctor` | Vérifie l'environnement (Python, Ollama…) |
-| `mxsystem models` | Liste les modèles Ollama locaux |
-| `mxsystem engines` | Liste les moteurs supportés |
+| `mxsystem generate "<desc>"` | **N1** — génère un jeu |
+| `mxsystem team "<desc>"` | **N2** — fait travailler l'équipe d'agents |
+| `mxsystem agents` | liste les 13 agents |
+| `mxsystem autopilot "<desc>"` | **N3** — build complet + tests + rapport |
+| `mxsystem history <projet> --log\|--undo\|--redo` | historique undo/redo |
+| `mxsystem unreal-run <script.py>` | exécute un script dans un Unreal ouvert |
+| `mxsystem doctor` | vérifie l'environnement |
+| `mxsystem demo` / `models` / `engines` | démos / modèles Ollama / moteurs |
 
-Options de `generate` :
-
-```
--e, --engine   godot | unity | unreal      (défaut : détecté, sinon godot)
--d, --dim      2d | 3d                      (défaut : détecté, sinon 2d)
--o, --out      dossier de sortie            (défaut : output)
--t, --title    titre du jeu                 (défaut : déduit)
--b, --backend  auto | local | ollama | anthropic | offline
--m, --model    nom du modèle (ex : qwen2.5-coder:7b)
-    --no-llm   désactive toute IA (100 % déterministe)
-```
-
-Exemples :
-
-```bash
-python -m mxsystem generate "zelda-like en vue de dessus" -e godot -d 2d
-python -m mxsystem generate "un jeu 3D de plateforme" -e unity -d 3d -o mes_jeux
-python -m mxsystem generate "space shooter" --no-llm
-```
+Options communes : `-e/--engine`, `-d/--dim`, `-o/--out`, `-b/--backend`,
+`-m/--model`, `--no-llm`.
 
 ---
 
@@ -126,88 +132,80 @@ python -m mxsystem generate "space shooter" --no-llm
 
 | Moteur | 2D | 3D | Résultat |
 |---|:--:|:--:|---|
-| **Godot** | ✅ | ✅ | **Projet jouable immédiatement** (`project.godot`, `.tscn`, `.gd`). Ouvre et appuie sur F5. |
-| **Unity** | ✅ | ✅ | Scripts C# + scène qui se **construit toute seule** au lancement (`RuntimeInitializeOnLoadMethod`). Ouvre le dossier ou copie `Assets/`, puis Play. |
-| **Unreal** | — | ✅ | **Squelette C++** (GameMode + Character + Coin). Génère les fichiers projet, compile, ouvre un niveau vide, Play. |
+| **Godot** | ✅ | ✅ | **Jouable immédiatement** (`project.godot`, `.tscn`, `.gd`) → F5 |
+| **Unity** | ✅ | ✅ | Scripts C# + scène **auto-construite** au lancement → Play |
+| **Unreal** | — | ✅ | Squelette **C++** + **scripts Python éditeur** qui bâtissent le niveau |
 
-> **Pourquoi Godot est le moteur « phare » ?** Ses fichiers de projet sont du
-> texte, donc MxSystem peut écrire un jeu **entièrement jouable sans ouvrir
-> l'éditeur**. Unity et Unreal utilisent des scènes/niveaux binaires : MxSystem
-> génère alors du **code qui construit la scène au lancement**, ce qui demande
-> une compilation/ouverture de l'éditeur (inévitable pour ces moteurs).
-
-Toutes les commandes des jeux générés : **flèches** = se déplacer, **Espace** =
-sauter, **Échap** = quitter. But : ramasser toutes les pièces.
+Commandes des jeux : flèches = bouger, Espace = sauter, Échap = quitter.
+But : ramasser toutes les pièces. Détails : [`docs/ENGINES.md`](docs/ENGINES.md).
 
 ---
 
-## 📂 Exemples fournis
+## 🟥 Intégration Unreal
 
-Le dossier [`examples/`](examples/) contient des projets déjà générés, prêts à
-ouvrir :
+- **Scripts Python éditeur** (`unreal.*`) générés dans chaque projet Unreal :
+  exécutés dans l'éditeur, ils **construisent le niveau** (sol, PlayerStart,
+  pièces) et le sauvegardent — ils *agissent*, ils ne font pas que du texte.
+- **Pont HTTP** (Remote Control) pour les lancer dans un **éditeur ouvert** :
+  `mxsystem unreal-run <script>`.
 
-- `GodotPlatformer2D/` — plateforme 2D
-- `GodotTopDown2D/` — vue de dessus 2D
-- `GodotCollector3D/` — collecte 3D
-- `UnityPlatformer2D/` — scripts Unity
-- `UnrealCollector3D/` — squelette Unreal C++
+Détails : [`docs/UNREAL_BRIDGE.md`](docs/UNREAL_BRIDGE.md).
 
 ---
 
-## 🏗️ Architecture (en bref)
+## 🏗️ Architecture
 
 ```
-description texte
-   │
-   ├─ parsing heuristique (toujours, sans IA)  ─┐
-   │                                            ├─ GameSpec  (moteur, 2D/3D, genre…)
-   └─ LLM local/cloud (si dispo) → JSON  ───────┘
-   │
-   ▼
-générateur du moteur (Godot / Unity / Unreal) → projet jouable sur le disque
+description  →  parse (heuristique)  +  LLM (facultatif)  →  GameSpec
+     │                                                          │
+     ▼                                                          ▼
+  Autopilot ──► plan ──► équipe d'agents (blackboard) ──► moteur ──► projet
+     │                                                    │
+     └── tests ◄── build-check ── mémoire + historique ◄──┘  →  RAPPORT
 ```
 
-- `mxsystem/core/` — `GameSpec`, parsing, orchestrateur
-- `mxsystem/llm/` — fournisseurs LLM : `ollama` (local), `anthropic` (cloud), sélection auto
-- `mxsystem/engines/` — générateurs `godot`, `unity`, `unreal`
-- `mxsystem/cli.py` — interface en ligne de commande
+- `mxsystem/core/` — spec, parsing, orchestrateur
+- `mxsystem/llm/` — fournisseurs (ollama, openai, anthropic) + `ModelRouter`
+- `mxsystem/agents/` — 13 rôles, tableau partagé, équipe
+- `mxsystem/autopilot/` — plan, tests, boucle de correction, rapport
+- `mxsystem/memory/` — mémoire projet + historique undo/redo
+- `mxsystem/unreal_bridge/` — scripts Python éditeur + client Remote Control
+- `mxsystem/engines/` — générateurs Godot / Unity / Unreal
+- `mxsystem/cli.py` — ligne de commande
 
-Détails : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
-Moteurs : [`docs/ENGINES.md`](docs/ENGINES.md) ·
-Suite : [`docs/ROADMAP.md`](docs/ROADMAP.md)
+Détails : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
-## 🧪 Développement & tests
+## 🧪 Tests
 
 ```bash
-pip install pytest
-python -m pytest -q
+pip install pytest && python -m pytest -q     # 53 tests
 ```
-
-Les tests valident notamment la **structure des scènes Godot** (toutes les
-références de ressources sont résolues, tous les parents de nœuds existent) sans
-nécessiter l'installation de Godot.
+Ils valident notamment la **structure des scènes Godot** et le déroulé complet de
+l'**Autopilot**, sans avoir à installer les moteurs.
 
 ---
 
 ## ❓ FAQ
 
-**Est-ce une IA qui « code un jeu entier tout seul » ?**
-MxSystem génère un jeu **complet et jouable** de façon fiable pour un ensemble
-d'archétypes (plateforme, vue de dessus, collecte 2D/3D). Le LLM local sert à
-mieux interpréter ta demande et à enrichir (design doc, variations). L'objectif
-est un résultat **qui marche à tous les coups**, pas une promesse magique : c'est
-une base solide que tu fais ensuite évoluer.
+**Est-ce une IA qui code un jeu AAA tout seul ?**
+Non — ça n'existe pas encore. MxSystem produit **de façon fiable** un jeu complet,
+testé et jouable pour un ensemble d'archétypes (plateforme, vue de dessus,
+collecte 2D/3D), orchestré par une équipe d'agents. Le LLM **enrichit** (design,
+interprétation, doc) mais ne bloque jamais : le déterminisme garantit le résultat.
+C'est une **base solide et extensible**, pas une promesse magique.
 
-**Ça marche vraiment sans connexion ?**
-Oui. Sans Ollama ni clé d'API, la génération est 100 % déterministe et locale.
+**Ça marche vraiment sans connexion ?** Oui, entièrement (`-b offline`).
 
-**Quel moteur choisir pour débuter ?**
-**Godot** : gratuit, léger, et le jeu s'ouvre et se joue immédiatement.
+**Quel moteur pour débuter ?** **Godot** : gratuit, léger, jouable immédiatement.
+
+**Où en est l'intégration Unreal ?** Scripts Python éditeur + pont HTTP
+disponibles ; l'analyse fine des Blueprints/assets est sur la
+[roadmap](docs/ROADMAP.md).
 
 ---
 
 ## 📜 Licence
 
-MIT — voir [`LICENSE`](LICENSE). Fais-en ce que tu veux. 🎉
+MIT — voir [`LICENSE`](LICENSE). 🎉

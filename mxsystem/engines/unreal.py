@@ -54,6 +54,12 @@ class UnrealGenerator(EngineGenerator):
             "README.md": self._game_readme(spec, module),
         }
 
+        # Scripts Python éditeur : agissent directement DANS l'éditeur Unreal
+        # (construction du niveau, spawn d'acteurs, sauvegarde de la map).
+        from ..unreal_bridge.actions import editor_scripts
+
+        files.update(editor_scripts(spec))
+
         if self.llm is not None:
             from ..core.prompts import DESIGN_DOC_SYSTEM, design_doc_prompt
 

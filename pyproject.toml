@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mxsystem-game-creator-ai"
-version = "0.1.0"
-description = "IA locale qui génère des jeux 2D/3D jouables pour Godot, Unity et Unreal à partir d'une simple description."
+version = "0.2.0"
+description = "Équipe d'agents IA locale (mode Autopilot) qui crée des jeux 2D/3D jouables pour Godot, Unity et Unreal à partir d'une simple phrase."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
