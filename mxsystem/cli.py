@@ -251,6 +251,19 @@ def cmd_unreal_run(args) -> int:
         return 1
 
 
+def cmd_unreal_scan(args) -> int:
+    from .unreal_bridge import scan_project
+
+    root = Path(args.project)
+    if not root.exists():
+        print(_yellow(f"Dossier introuvable : {root}"))
+        return 1
+    model = scan_project(root)
+    print(_bold(f"🔎 Compréhension du projet Unreal — {root.name}\n"))
+    print(model.summary())
+    return 0
+
+
 # --------------------------------------------------------------------------- #
 # Diagnostic                                                                   #
 # --------------------------------------------------------------------------- #
@@ -291,6 +304,14 @@ def cmd_doctor(args) -> int:
     ub = UnrealBridge()
     print(f"  Pont Unreal (Remote Control)  "
           f"[{_green('actif') if ub.available() else _yellow('éditeur non ouvert')}]")
+
+    # Toolchains de compilation réelle (facultatives).
+    from .autopilot.toolchains import GodotToolchain, UnityToolchain, UnrealToolchain
+    for tc, label in [(GodotToolchain(), "Godot (godot --headless)"),
+                      (UnityToolchain(), "Unity (-batchmode)"),
+                      (UnrealToolchain(), "Unreal (RunUAT)")]:
+        state = _green("détectée") if tc.available() else _yellow("non détectée")
+        print(f"  Compilation {label}  [{state}]")
 
     print()
     print(_green("MxSystem est prêt : génération, équipe d'agents et Autopilot "
@@ -382,6 +403,11 @@ def build_parser() -> argparse.ArgumentParser:
                         help="Exécute un script Python dans un éditeur Unreal ouvert.")
     ur.add_argument("script")
     ur.set_defaults(func=cmd_unreal_run)
+
+    us = sub.add_parser("unreal-scan",
+                        help="Analyse un projet Unreal (C++, config, Blueprints, assets).")
+    us.add_argument("project")
+    us.set_defaults(func=cmd_unreal_scan)
 
     for name, fn, help_ in [
         ("doctor", cmd_doctor, "Vérifie l'environnement."),

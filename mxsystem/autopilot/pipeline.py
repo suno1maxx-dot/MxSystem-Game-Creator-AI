@@ -21,8 +21,10 @@ from ..engines import get_generator
 from ..llm.router import ModelRouter
 from ..memory import History, ProjectMemory
 from .checks import run_checks
+from .fixer import AutoFixer
 from .report import BuildReport
 from .tasks import build_task_graph
+from .toolchains import detect_toolchain
 
 EventHook = Optional[Callable[[str], None]]
 
@@ -97,27 +99,57 @@ class Autopilot:
         generator = get_generator(spec.engine, llm=provider)
         files = generator.build_files(spec)
         project = generator.write(spec, out_dir, files)
-        memory.set_manifest(project.files)
 
-        # 6) Tests automatisés --------------------------------------------
-        emit("🧪 Tests automatisés…")
+        # 5b) Compréhension du projet (Unreal) : nourrit la mémoire ---------
+        if spec.engine == Engine.UNREAL:
+            from ..unreal_bridge import scan_project
+            model = scan_project(project.root)
+            if model.class_names:
+                memory.record_decision("architect", "Classes C++ existantes",
+                                       ", ".join(model.class_names), "scan du projet")
+            emit(f"🔎 Compréhension : {len(model.cpp_classes)} classes C++, "
+                 f"GameMode={model.default_game_mode}, "
+                 f"{len(model.python_scripts)} scripts éditeur.")
+
+        # 6) Tests automatisés (structure) --------------------------------
+        emit("🧪 Tests automatisés (structure)…")
         checks = run_checks(files, spec)
-        n_ok = sum(1 for c in checks if c.ok)
-        emit(f"   {'✅' if n_ok == len(checks) else '❌'} {n_ok}/{len(checks)} vérifications")
+        emit(f"   {'✅' if all(c.ok for c in checks) else '❌'} "
+             f"{sum(c.ok for c in checks)}/{len(checks)} vérifications")
 
-        # 7) Boucle de correction (bornée) --------------------------------
+        # 7) Correction pilotée (IA si dispo, sinon référence) ------------
         fixes: List[str] = []
-        iterations = 0
-        while not all(c.ok for c in checks) and iterations < 2:
-            iterations += 1
-            emit(f"🐞 Correction — itération {iterations}…")
-            files = generator.build_files(spec)
-            project = generator.write(spec, out_dir, files)
-            rechecked = run_checks(files, spec)
-            for before, after in zip(checks, rechecked):
-                if (not before.ok) and after.ok:
-                    fixes.append(f"Corrigé : {after.name}")
-            checks = rechecked
+        fixer = AutoFixer(spec, llm=self.router.for_role("bug_fixer"))
+        if not all(c.ok for c in checks):
+            emit("🐞 Correction en cours…")
+        result = fixer.repair(files, checks, on_event=lambda m: emit(f"   🐞 {m}"))
+        files = result.files
+        fixes += result.fixes
+        checks = result.checks
+        if result.fixes:
+            project = generator.write(spec, out_dir, files)  # ré-écrit les correctifs
+
+        # 7b) Compilation RÉELLE si l'outil du moteur est présent ---------
+        toolchain = detect_toolchain(spec.engine)
+        if toolchain is not None:
+            emit(f"🧰 Compilation réelle ({toolchain.name})…")
+            tc_checks = toolchain.check(project.root, spec)
+            if not all(c.ok for c in tc_checks):
+                emit("🐞 Échec de compilation → correction & recompilation…")
+                again = fixer.repair(files, run_checks(files, spec),
+                                     on_event=lambda m: emit(f"   🐞 {m}"))
+                files = again.files
+                fixes += again.fixes
+                project = generator.write(spec, out_dir, files)
+                tc_checks = toolchain.check(project.root, spec)
+            checks = checks + tc_checks
+            emit(f"   {'✅' if all(c.ok for c in tc_checks) else '⚠️'} "
+                 f"compilation : {sum(c.ok for c in tc_checks)}/{len(tc_checks)}")
+        else:
+            emit("🧰 Compilation réelle : outil non détecté "
+                 "→ validation structurelle utilisée.")
+
+        memory.set_manifest(project.files)
         if not all(c.ok for c in checks):
             for t in graph.tasks:
                 if t.role_key in ("qa_tester", "bug_fixer"):

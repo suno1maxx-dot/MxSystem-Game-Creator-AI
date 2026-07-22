@@ -19,14 +19,21 @@
       "topic": "Moteur & dimension",
       "choice": "unreal / 3d",
       "rationale": "déduit de la demande",
-      "ts": 1784725195.0223374
+      "ts": 1784726136.2666347
     },
     {
       "author": "game_designer",
       "topic": "Objectif",
       "choice": "Ramasser toutes les pièces",
       "rationale": "boucle v1 réaliste",
-      "ts": 1784725195.0223389
+      "ts": 1784726136.266636
+    },
+    {
+      "author": "architect",
+      "topic": "Classes C++ existantes",
+      "choice": "AMxCharacter, AMxCoin, AMxGameMode",
+      "rationale": "scan du projet",
+      "ts": 1784726136.292334
     }
   ],
   "messages": [
@@ -34,79 +41,79 @@
       "frm": "game_designer",
       "to": "all",
       "content": "Concept : « AutopilotUnreal3D », un jeu 3d de type collector.",
-      "ts": 1784725195.0223854
+      "ts": 1784726136.2666893
     },
     {
       "frm": "architect",
       "to": "all",
       "content": "Architecture (C++) :",
-      "ts": 1784725195.0224044
+      "ts": 1784726136.2667093
     },
     {
       "frm": "gameplay_designer",
       "to": "all",
       "content": "Ressenti & valeurs :",
-      "ts": 1784725195.0224204
+      "ts": 1784726136.2667255
     },
     {
       "frm": "world_builder",
       "to": "all",
       "content": "Niveau 3D : arène plane 40x40, pièces réparties aux 4 coins + centre. Caméra 3e personne. Zones dégagées pour un déplacement lisible.",
-      "ts": 1784725195.0224354
+      "ts": 1784726136.2667387
     },
     {
       "frm": "npc_designer",
       "to": "all",
       "content": "PNJ/ennemis : hors périmètre v1. Extension recommandée : un ennemi « patrouilleur » (va-et-vient) puis « poursuiveur » simple, avec états IDLE/PATROL/CHASE. Pré",
-      "ts": 1784725195.0224483
+      "ts": 1784726136.266751
     },
     {
       "frm": "vehicle_designer",
       "to": "all",
       "content": "Véhicules : non requis pour ce genre. À activer pour un jeu de course/conduite (physique de roues, accélération/freinage, caméra de suivi).",
-      "ts": 1784725195.02246
+      "ts": 1784726136.2667627
     },
     {
       "frm": "ui_designer",
       "to": "all",
       "content": "HUD : compteur « Pièces : x / total » en haut à gauche (texte contouré, lisible sur tout fond) + message central « Gagné ! » à la victoire. Menus : hors périmèt",
-      "ts": 1784725195.0224736
+      "ts": 1784726136.2667844
     },
     {
       "frm": "cpp_programmer",
       "to": "all",
       "content": "Implémentation (C++) :",
-      "ts": 1784725195.022496
+      "ts": 1784726136.26681
     },
     {
       "frm": "blueprint_expert",
       "to": "all",
       "content": "Blueprint : le GameMode C++ crée sol/joueur/pièces au BeginPlay ; on peut ensuite dériver des Blueprints (BP_Coin, BP_Character) pour ajuster visuels et sons sa",
-      "ts": 1784725195.022511
+      "ts": 1784726136.266823
     },
     {
       "frm": "performance_engineer",
       "to": "all",
       "content": "Performance : formes simples, peu de draw calls, physique légère → aucun risque en v1. Surveiller plus tard : nombre d'entités, allocations dans les boucles, ac",
-      "ts": 1784725195.0225244
+      "ts": 1784726136.2668357
     },
     {
       "frm": "qa_tester",
       "to": "all",
       "content": "Check-list de tests :",
-      "ts": 1784725195.0225377
+      "ts": 1784726136.2668507
     },
     {
       "frm": "bug_fixer",
       "to": "all",
       "content": "Correctifs : la sortie déterministe passe les vérifications structurelles (références de ressources et hiérarchie valides). Prêt à intervenir si la QA remonte u",
-      "ts": 1784725195.0225482
+      "ts": 1784726136.2668602
     },
     {
       "frm": "doc_writer",
       "to": "all",
       "content": "Documentation : README du jeu (lancer + commandes + but), en-têtes de scripts commentés, et rapport Autopilot. Commandes : flèches = déplacement, Espace = saut,",
-      "ts": 1784725195.0225608
+      "ts": 1784726136.2668705
     }
   ],
   "manifest": [
@@ -130,6 +137,6 @@
     "Source/Autopilotunreal3d/MxGameMode.h",
     "Source/Autopilotunreal3dEditor.Target.cs"
   ],
-  "created_at": 1784725195.022289,
-  "updated_at": 1784725195.025135
+  "created_at": 1784726136.2665844,
+  "updated_at": 1784726136.2928689
 }

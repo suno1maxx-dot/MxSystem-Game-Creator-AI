@@ -26,12 +26,15 @@ mxsystem autopilot "Crée un jeu de survie coopératif"
   jouable et testé, hors-ligne.
 - 👥 **Niveau 2 — Équipe d'agents** : 13 rôles (Game Designer, Architecte,
   Programmeur, UI, World Builder, QA, Bug Fixer…) qui **collaborent**.
-- 🚀 **Niveau 3 — Autopilot** : planifie, distribue, génère, **teste**, corrige,
-  et produit un **rapport**.
+- 🚀 **Niveau 3 — Autopilot** : planifie, distribue, génère, **teste**, **corrige**
+  (IA ou référence déterministe), et produit un **rapport**.
+- 🧰 **Compilation réelle** si l'outil est là (`godot --headless`, Unity batch,
+  Unreal `RunUAT`) — sinon validation structurelle, jamais bloquant.
 - 🧩 **Multi-modèles** — Ollama, OpenAI (+ locaux), Anthropic — **un modèle par agent**.
 - 🧠 **Mémoire projet** + **historique undo/redo**.
-- 🟥 **Pont Unreal** — génère de vrais **scripts Python éditeur** (`unreal.*`) et
-  peut les **exécuter dans un éditeur ouvert** (Remote Control).
+- 🟥 **Intégration Unreal** — **scripts Python éditeur** (`unreal.*`) exécutables
+  dans l'éditeur (Remote Control) + **compréhension du projet** (C++, config,
+  Blueprints, assets).
 - 📦 **Zéro dépendance** pour le cœur (bibliothèque standard de Python).
 - ✅ **53 tests** qui valident la structure des projets générés.
 
@@ -120,6 +123,7 @@ Détails : [`docs/MODELS.md`](docs/MODELS.md). *(Sans aucun modèle : `-b offlin
 | `mxsystem autopilot "<desc>"` | **N3** — build complet + tests + rapport |
 | `mxsystem history <projet> --log\|--undo\|--redo` | historique undo/redo |
 | `mxsystem unreal-run <script.py>` | exécute un script dans un Unreal ouvert |
+| `mxsystem unreal-scan <projet>` | analyse un projet Unreal (C++, config, BP, assets) |
 | `mxsystem doctor` | vérifie l'environnement |
 | `mxsystem demo` / `models` / `engines` | démos / modèles Ollama / moteurs |
 
@@ -148,6 +152,9 @@ But : ramasser toutes les pièces. Détails : [`docs/ENGINES.md`](docs/ENGINES.m
   pièces) et le sauvegardent — ils *agissent*, ils ne font pas que du texte.
 - **Pont HTTP** (Remote Control) pour les lancer dans un **éditeur ouvert** :
   `mxsystem unreal-run <script>`.
+- **Compréhension du projet** : `mxsystem unreal-scan <projet>` lit les classes
+  C++ (UCLASS + héritage), le GameMode, les Blueprints et les assets ; l'Asset
+  Registry en live via `scan_assets()`.
 
 Détails : [`docs/UNREAL_BRIDGE.md`](docs/UNREAL_BRIDGE.md).
 

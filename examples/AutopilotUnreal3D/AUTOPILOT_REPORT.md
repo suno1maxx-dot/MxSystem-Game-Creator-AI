@@ -6,7 +6,7 @@
 - **Moteur** : unreal · **Dimension** : 3d · **Genre** : collector
 - **Modèle(s) IA** : hors-ligne (déterministe)
 - **Fichiers produits** : 19
-- **Durée** : 0.00 s
+- **Durée** : 0.03 s
 - **Projet** : `examples/AutopilotUnreal3D`
 
 ## 🗺️ Plan & tâches
@@ -156,9 +156,11 @@ Source/Autopilotunreal3dEditor.Target.cs
 -    🐞 Correcteur de bugs — Correctifs : la sortie déterministe passe les vérifications stru
 -    📚 Documentation — Documentation : README du jeu (lancer + commandes + but), en-têt
 - 🏗️ Génération du projet (build)…
-- 🧪 Tests automatisés…
+- 🔎 Compréhension : 3 classes C++, GameMode=/Script/Autopilotunreal3d.MxGameMode, 1 scripts éditeur.
+- 🧪 Tests automatisés (structure)…
 -    ✅ 4/4 vérifications
+- 🧰 Compilation réelle : outil non détecté → validation structurelle utilisée.
 - 📚 Rédaction du rapport…
 
 ---
-_Rapport généré par MxSystem Autopilot le 2026-07-22 12:59:55._
+_Rapport généré par MxSystem Autopilot le 2026-07-22 13:15:36._

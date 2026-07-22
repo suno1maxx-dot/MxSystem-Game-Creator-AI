@@ -86,3 +86,17 @@ class UnrealBridge:
         """
         abspath = str(Path(path).resolve())
         return self.run_python(f"exec(open(r'{abspath}').read())")
+
+    def scan_assets(self, out_json: str = "mx_assets.json") -> list:
+        """Interroge l'Asset Registry de l'éditeur (classe les Blueprints).
+
+        Exécute un script `unreal` qui écrit l'inventaire des assets en JSON,
+        puis relit ce fichier. Nécessite un éditeur Unreal ouvert.
+        """
+        from .introspect import asset_registry_script
+
+        out_path = Path(out_json).resolve()
+        self.run_python(asset_registry_script(str(out_path)))
+        if out_path.exists():
+            return json.loads(out_path.read_text(encoding="utf-8"))
+        return []

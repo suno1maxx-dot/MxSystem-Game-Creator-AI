@@ -36,7 +36,7 @@ Voir un exemple : [`../examples/AutopilotUnreal3D/AUTOPILOT_REPORT.md`](../examp
 
 ## Les tests automatisés
 
-Sans avoir à installer les moteurs, l'Autopilot valide la **structure** du projet :
+**1. Validation structurelle** (toujours, sans installer les moteurs) :
 
 - **Godot** : scène `.tscn` cohérente (toutes les références de ressources et la
   hiérarchie des nœuds sont valides), scripts GDScript propres, scène principale
@@ -44,8 +44,29 @@ Sans avoir à installer les moteurs, l'Autopilot valide la **structure** du proj
 - **Unity** : scripts C# équilibrés, classes = noms de fichiers, bootstrap présent ;
 - **Unreal** : module implémenté, GameMode correct, C++/C# équilibrés.
 
-Quand les vrais outils sont là (binaire Godot, `dotnet`, Unreal), on pourra
-brancher une compilation réelle (voir [`ROADMAP.md`](ROADMAP.md)).
+**2. Compilation RÉELLE** (si le binaire du moteur est présent) :
+
+- **Godot** : `godot --headless --check-only --script …` sur chaque script +
+  import du projet ;
+- **Unity** : `Unity -batchmode -quit -projectPath …` ;
+- **Unreal** : build de l'éditeur via `RunUAT`.
+
+Détection : `MXSYSTEM_GODOT_BIN`, `MXSYSTEM_UNITY_BIN`, `MXSYSTEM_UE_ROOT`, ou le
+PATH (`godot`). **Si l'outil est absent, l'Autopilot n'échoue pas** : il se
+contente de la validation structurelle. Statut visible via `mxsystem doctor`.
+
+## La correction automatique
+
+Quand une vérification échoue, l'agent **🐞 Correcteur de bugs** répare le
+fichier fautif, puis on **re-teste** (boucle bornée) :
+
+1. **Avec un LLM** : il demande une version corrigée du fichier et ne l'accepte
+   que si les tests repassent au vert (jamais de régression) ;
+2. **Sinon** : il restaure la version **de référence** du fichier, régénérée de
+   façon déterministe.
+
+La référence déterministe garantit qu'une corruption structurelle est **toujours
+réparable**, même hors-ligne. Chaque correctif apparaît dans le rapport.
 
 ## Mémoire & historique
 

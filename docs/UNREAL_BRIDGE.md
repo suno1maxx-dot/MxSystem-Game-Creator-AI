@@ -57,15 +57,49 @@ génération de scripts, elle, reste toujours possible.
 
 Vérifier l'état : `mxsystem doctor` affiche `Pont Unreal (Remote Control) [actif / éditeur non ouvert]`.
 
+## 3. Compréhension du projet
+
+MxSystem sait **lire un projet Unreal** pour éviter les incohérences (ne pas
+recréer une classe existante, respecter le GameMode…).
+
+### Hors-ligne (disque)
+
+```bash
+mxsystem unreal-scan output/MonJeu
+```
+
+Analyse le `.uproject` (modules), les **classes C++** (UCLASS + héritage), la
+**config** (GameMode par défaut), les **Blueprints** et les **assets** de
+`Content/`, et les scripts Python éditeur.
+
+```python
+from mxsystem.unreal_bridge import scan_project
+model = scan_project("output/MonJeu")
+print(model.class_names)          # ['AMxCharacter', 'AMxCoin', 'AMxGameMode']
+print(model.default_game_mode)    # /Script/MonJeu.MxGameMode
+```
+
+L'Autopilot lance ce scan automatiquement pour les projets Unreal et enregistre
+les classes détectées dans la **mémoire projet**, pour que les agents en tiennent
+compte.
+
+### Live (éditeur) — classification correcte des Blueprints
+
+Seul l'*Asset Registry* d'Unreal distingue proprement un Blueprint d'un autre
+asset. Avec l'éditeur ouvert :
+
+```python
+from mxsystem.unreal_bridge import UnrealBridge
+assets = UnrealBridge().scan_assets()   # [{name, class, path}, …]
+```
+
 ## Ce qui est réel aujourd'hui vs à venir
 
 | Fonction | État |
 |---|---|
 | Génération de scripts Python éditeur | ✅ maintenant (hors-ligne) |
-| Client HTTP Remote Control (run_python / run_script_file) | ✅ prêt (nécessite Unreal ouvert) |
-| Lecture complète du projet (code + Blueprints + assets) | 🔜 roadmap |
+| Client HTTP Remote Control (run_python / run_script_file) | ✅ prêt (Unreal ouvert) |
+| Lecture du projet — code C++ + config + inventaire assets/BP | ✅ maintenant (`scan_project`) |
+| Classification fine des Blueprints via l'Asset Registry | ✅ prêt (`scan_assets`, Unreal ouvert) |
+| Parsing des **graphes** Blueprint (nœuds/connexions) | 🔜 roadmap |
 | Historique in-editor natif (au-delà des snapshots fichiers) | 🔜 roadmap |
-
-Le squelette C++ (GameMode + Character + Coin) et les scripts Python couvrent
-déjà la boucle « générer → agir dans l'éditeur ». L'analyse fine des Blueprints
-et des assets est la prochaine étape (voir [`ROADMAP.md`](ROADMAP.md)).
