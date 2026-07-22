@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "",
+  "Description": "Genere par MxSystem Game Creator AI",
+  "Modules": [
+    {
+      "Name": "Autopilotunreal3d",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
