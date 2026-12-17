@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide débutant Palworld</title>
+<meta name="claude:search" content="Tutoriel interactif en français pour bien débuter Palworld : premières minutes pas à pas, feuille de route par niveau avec cases à cocher, simulateur de capture, explorateur des aptitudes de travail, table des éléments, élevage, compétences passives, astuces filtrables et quiz. Page colorée façon affiche de jeu, ciel bleu et collines vertes. Aussi appelé guide de démarrage, walkthrough ou wiki débutant Palworld.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1624);
+--ink:light-dark(#10223a,#e8f0fa);
+--soft:light-dark(#4a5d75,#a9bbd1);
+--sky:light-dark(#1677d2,#0f4f94);
+--skyd:light-dark(#0d4f97,#09325f);
+--grass:light-dark(#4fae3a,#3b8f2b);
+--sun:#ffc81f;
+--panel:light-dark(#eef5fc,#132238);
+--panel2:light-dark(#f4faef,#14261a);
+--line:light-dark(#d5e2f0,#24374f);
+--red:light-dark(#d8432c,#ff7a63);
+--ok:light-dark(#2f8f22,#79d863)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--sky);background:transparent;color:var(--ink);font-weight:800}
+.btn.on,.btn:hover{background:var(--sky);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{background:var(--panel);border-radius:18px;padding:20px}
+.card p:last-child{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--sun);color:#10223a;margin:0 6px 6px 0}
+
+/* hero */
+#hero{background:linear-gradient(180deg,var(--sky),var(--skyd));color:#fff;padding:0;position:relative}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+#hero p{color:#e1eefb;font-size:18px}
+#hero svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.prog{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.12);border-radius:18px;padding:14px 18px;margin-top:20px;max-width:440px}
+.prog b{font:800 34px/1 "Baloo 2",sans-serif;color:var(--sun)}
+.bar{height:12px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.heroBtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.heroBtns a{min-height:44px;display:inline-flex;align-items:center;padding:8px 20px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--sun);color:#10223a}
+.heroBtns a+a{background:transparent;color:#fff;border:2px solid #fff}
+@media(max-width:820px){#hero .in{grid-template-columns:1fr}}
+
+/* nav */
+nav{background:var(--ink);color:var(--bg);z-index:10}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);white-space:nowrap}
+nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover{background:rgba(127,127,127,.25)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* stepper */
+.stepper{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button{width:100%;text-align:left;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:var(--panel);color:var(--ink);font-weight:700;display:flex;gap:10px;align-items:center}
+.steps button span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.steps button.on{background:var(--sky);color:#fff}.steps button.on span{background:var(--sun);color:#10223a}
+.steps button.done span{background:var(--grass);color:#fff}
+.stage{background:var(--panel2);border-radius:22px;padding:clamp(20px,3vw,34px);border:2px solid var(--grass)}
+.stage ul{padding-left:1.2em;margin:0 0 1em}.stage li{margin:.3em 0}
+.stage .nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.why{background:var(--bg);border-radius:14px;padding:12px 16px;font-size:15px}
+@media(max-width:760px){.stepper{grid-template-columns:1fr}.steps{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+
+/* roadmap */
+#roadmap{background:var(--panel)}
+.phase{display:none}.phase.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.phase.on{grid-template-columns:1fr}}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.todo input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--grass)}
+.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.phaseinfo{background:var(--bg);border-radius:18px;padding:20px}
+.phaseinfo h3{color:var(--sky)}
+.pct{font-weight:800;color:var(--grass)}
+
+/* capture sim */
+#capture{background:var(--bg)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.ctl{display:grid;gap:16px;background:var(--panel);border-radius:20px;padding:22px}
+.ctl label{font-weight:800;display:block;margin-bottom:4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.tog input{width:22px;height:22px;accent-color:var(--sky)}
+.out{background:linear-gradient(180deg,var(--sky),var(--skyd));color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.out .big{font:800 clamp(48px,8vw,76px)/1 "Baloo 2",sans-serif;color:var(--sun)}
+.meter{height:18px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.out ul{margin:0;padding-left:1.2em}
+
+/* stats */
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:center}
+.row .b{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.row .b i{display:block;height:100%;background:var(--grass)}
+.row small{color:var(--soft);font-size:14px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.row small{grid-column:1/-1}}
+
+/* base */
+#base{background:var(--panel2)}
+.order{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.order li{counter-increment:o;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:14px;padding:12px 14px}
+.order li::before{content:counter(o);width:36px;height:36px;border-radius:50%;background:var(--grass);color:#fff;display:grid;place-items:center;font-weight:800}
+.order b{display:block}
+
+/* work */
+.jobs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.job{min-height:44px;padding:6px 14px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font-weight:800;display:flex;gap:8px;align-items:center}
+.job i{width:14px;height:14px;border-radius:50%;flex:none}
+.job.on{background:var(--ink);color:var(--bg)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--panel);border-radius:16px;padding:16px}
+.tier h3{font-size:18px;color:var(--soft)}
+.pal{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-weight:700}
+.lv{font-weight:800;color:var(--sky);white-space:nowrap}
+.jobdesc{margin-bottom:16px}
+
+/* elements */
+#elements{background:var(--ink);color:var(--bg)}
+#elements .note,#elements .lead{color:light-dark(#a9bbd1,#4a5d75)}
+.wheel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.wheel{grid-template-columns:1fr}}
+.els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.el{min-height:64px;border-radius:16px;border:3px solid transparent;font-weight:800;color:#fff;font-size:17px}
+.el.on{border-color:var(--sun);transform:scale(1.04)}
+.el.dim{opacity:.35}
+.elout{background:rgba(127,127,127,.15);border-radius:20px;padding:22px}
+.elout .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.pill{padding:4px 12px;border-radius:999px;color:#fff;font-weight:800;font-size:15px}
+
+/* breeding */
+.cake{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.ing{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:800}
+.ing b{color:var(--sky)}
+.combo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin-bottom:8px;text-align:center;font-weight:800}
+.combo span{color:var(--soft)}
+.combo .res{color:var(--grass)}
+
+/* passives */
+#passives{background:var(--panel)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td b{white-space:nowrap}
+.rank{font:800 20px/1 "Baloo 2",sans-serif}
+.rS{color:var(--red)}.rA{color:var(--sky)}.rB{color:var(--grass)}.rX{color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+/* towers */
+.tw{display:grid;gap:10px}
+.twr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 70px;gap:12px;align-items:center}
+.twr .b{height:26px;border-radius:8px;background:var(--line);overflow:hidden}
+.twr .b i{display:block;height:100%;background:linear-gradient(90deg,var(--grass),var(--red))}
+.twr strong{display:block}.twr small{color:var(--soft);font-size:14px}
+@media(max-width:600px){.twr{grid-template-columns:minmax(0,1fr) 60px}.twr .b{grid-column:1/-1;grid-row:2}}
+
+/* tips */
+#tips{background:var(--bg)}
+.tipbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tipbar input{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 18px;flex:1 1 220px}
+.tipgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tip{background:var(--panel);border-radius:16px;padding:16px}
+.tip h3{font-size:18px;margin-bottom:6px}
+.tip p{margin:0;font-size:15.5px}
+.tip .tag{font-size:12.5px}
+.luck{background:var(--sun);color:#10223a;border-radius:20px;padding:18px 22px;margin-bottom:20px;display:none}
+.luck.on{display:block}
+.luck h3{margin-bottom:4px}
+
+/* mistakes */
+#mistakes{background:var(--red);color:#fff}
+#mistakes .grid .card{background:rgba(0,0,0,.18)}
+#mistakes h3{color:#fff}
+
+/* quiz */
+#quiz{background:var(--panel2)}
+.q{background:var(--bg);border-radius:20px;padding:22px;max-width:760px}
+.ans{display:grid;gap:8px;margin:14px 0}
+.ans button{text-align:left;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 16px;font-weight:700}
+.ans button.good{background:var(--grass);border-color:var(--grass);color:#fff}
+.ans button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.qmeta{display:flex;justify-content:space-between;color:var(--soft);font-weight:800;font-size:15px}
+.expl{background:var(--panel);border-radius:12px;padding:12px 14px;display:none}
+.expl.on{display:block}
+
+/* glossary */
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:0}
+dl div{background:var(--panel);border-radius:14px;padding:14px 16px}
+dt{font-weight:800;font-family:"Baloo 2",sans-serif;font-size:19px}
+dd{margin:0;color:var(--soft);font-size:15.5px}
+footer{background:var(--skyd);color:#e1eefb}
+footer a{color:#fff;font-weight:800}
+.new{border:3px dashed var(--sun);border-radius:20px;padding:20px;margin-top:24px}
+</style>
+</head>
+<body>
+
+<header id="hero">
+ <div class="in">
+  <div>
+   <h1>Palworld : bien débuter, avancer vite</h1>
+   <p>Tutoriel interactif complet : tes 30 premières minutes pas à pas, une feuille de route niveau par niveau, la capture, la base, l'élevage, les passifs, et plus de 50 astuces. Coche tes objectifs, ta progression est gardée dans ce navigateur.</p>
+   <div class="prog" aria-live="polite">
+    <b id="pctHero">0%</b>
+    <div style="flex:1"><div style="font-weight:800;margin-bottom:6px">Ta progression</div><div class="bar"><i id="barHero"></i></div></div>
+   </div>
+   <div class="heroBtns"><a href="#start">Commencer le tuto</a><a href="#tips">Voir les astuces</a></div>
+  </div>
+  <svg viewBox="0 0 640 420" role="img" aria-label="Illustration : une sphère lancée vers une créature ronde dans des collines, avec la Palbox de la base">
+   <defs>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd36f"/><stop offset="1" stop-color="#5bb043"/></linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fbb44"/><stop offset="1" stop-color="#3a8c2a"/></linearGradient>
+    <linearGradient id="sph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#1667c4"/></linearGradient>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#d4eeff"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff6c2"/><stop offset="1" stop-color="#ffc81f"/></radialGradient>
+   </defs>
+   <rect width="640" height="420" fill="url(#skyG)"/>
+   <circle cx="540" cy="70" r="42" fill="url(#sunG)"/>
+   <g fill="#fff" opacity=".85"><ellipse cx="120" cy="70" rx="56" ry="18"/><ellipse cx="150" cy="58" rx="34" ry="18"/><ellipse cx="400" cy="110" rx="46" ry="14"/><ellipse cx="424" cy="100" rx="26" ry="14"/></g>
+   <path d="M0 250 Q120 170 250 215 T520 190 T640 205 V420 H0Z" fill="#a9dcf0" opacity=".55"/>
+   <path d="M0 280 Q150 210 300 260 T640 240 V420 H0Z" fill="url(#hill1)"/>
+   <path d="M0 330 Q180 280 360 320 T640 305 V420 H0Z" fill="url(#hill2)"/>
+   <!-- tree -->
+   <rect x="86" y="230" width="14" height="70" rx="4" fill="#7a4b2a"/>
+   <circle cx="93" cy="222" r="38" fill="#3f9a2f"/><circle cx="76" cy="236" r="22" fill="#2f7d23"/><circle cx="104" cy="206" r="16" fill="#62c04a"/>
+   <!-- palbox -->
+   <g transform="translate(450 236)">
+    <ellipse cx="45" cy="92" rx="62" ry="10" fill="#2f7d23" opacity=".6"/>
+    <rect x="0" y="40" width="90" height="52" rx="6" fill="#dfe6ee"/>
+    <rect x="0" y="40" width="90" height="12" fill="#b8c5d3"/>
+    <rect x="58" y="52" width="32" height="40" fill="#c3cfdb"/>
+    <rect x="34" y="0" width="22" height="44" rx="4" fill="#e9eef4"/>
+    <circle cx="45" cy="0" r="16" fill="url(#sph)"/>
+    <path d="M29 0h32" stroke="#fff" stroke-width="3"/>
+    <circle cx="45" cy="66" r="10" fill="#1677d2"/>
+    <text x="45" y="118" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#fff">Palbox</text>
+   </g>
+   <!-- creature -->
+   <g transform="translate(250 268)">
+    <ellipse cx="0" cy="54" rx="50" ry="9" fill="#2f7d23" opacity=".6"/>
+    <rect x="-28" y="30" width="12" height="24" rx="6" fill="#5a4636"/><rect x="16" y="30" width="12" height="24" rx="6" fill="#5a4636"/>
+    <circle cx="0" cy="8" r="42" fill="#fff"/>
+    <circle cx="-26" cy="-14" r="18" fill="#fff"/><circle cx="24" cy="-18" r="20" fill="#fff"/><circle cx="34" cy="14" r="18" fill="#f1f4f7"/>
+    <path d="M-4 40 a40 40 0 0 0 40 -26" fill="none" stroke="#dde4ea" stroke-width="6"/>
+    <ellipse cx="-8" cy="12" rx="22" ry="18" fill="#f3d2b4"/>
+    <circle cx="-15" cy="9" r="3.5" fill="#10223a"/><circle cx="0" cy="9" r="3.5" fill="#10223a"/>
+    <path d="M-12 20 q5 4 10 0" stroke="#10223a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <text x="0" y="82" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#fff">Pal sauvage</text>
+   </g>
+   <!-- throw arc -->
+   <path d="M40 400 Q120 150 196 238" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+   <g transform="translate(196 230)">
+    <circle r="22" fill="url(#sph)"/>
+    <path d="M-22 0 A22 22 0 0 0 22 0Z" fill="#f3f6fa"/>
+    <path d="M-22 0h44" stroke="#10223a" stroke-width="3"/>
+    <circle r="7" fill="#fff" stroke="#10223a" stroke-width="3"/>
+   </g>
+   <text x="120" y="190" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#10223a">Sphère Pal, lancée dans le dos</text>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#start">Premiers pas</a><a href="#roadmap">Feuille de route</a><a href="#capture">Capture</a><a href="#stats">Stats</a><a href="#base">Base</a><a href="#work">Travail</a><a href="#elements">Éléments</a><a href="#breeding">Élevage</a><a href="#passives">Passifs</a><a href="#explore">Exploration</a><a href="#tips">Astuces</a><a href="#mistakes">Erreurs</a><a href="#quiz">Quiz</a><a href="#glossary">Lexique</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="start"><div class="wrap">
+ <h2>Tes 30 premières minutes, étape par étape</h2>
+ <p class="lead">Suis les étapes dans l'ordre : chacune débloque la suivante dans le jeu. Clique sur une étape ou utilise les flèches du clavier.</p>
+ <div class="stepper">
+  <ol class="steps" id="steps"></ol>
+  <div class="stage" id="stage" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+ <h2>Feuille de route par niveau</h2>
+ <p class="lead">Les objectifs à remplir avant de passer à la tranche suivante. Coche au fur et à mesure : c'est ce qui fait avancer la barre en haut de page.</p>
+ <div class="chips" id="phaseBtns" role="tablist"></div>
+ <div id="phases"></div>
+ <p class="note">Niveaux indicatifs pour un monde en réglages par défaut. Si tu as boosté l'XP ou le taux de capture, tu iras plus vite.</p>
+</div></section>
+
+<section class="band" id="capture"><div class="wrap">
+ <h2>Capturer mieux, avec moins de sphères</h2>
+ <p class="lead">La capture est le cœur du jeu : chaque nouvelle espèce rapporte beaucoup d'XP. Joue avec le simulateur pour sentir ce qui fait vraiment monter tes chances.</p>
+ <div class="sim">
+  <div class="ctl">
+   <div><label for="hp">PV restants du Pal : <span id="hpV">40%</span></label><input type="range" id="hp" min="1" max="100" value="40"></div>
+   <div><label for="sphere">Sphère utilisée</label>
+    <select id="sphere">
+     <option value="1">Sphère Pal (Pal Sphere)</option>
+     <option value="1.6" selected>Méga sphère (Mega Sphere)</option>
+     <option value="2.4">Giga sphère (Giga Sphere)</option>
+     <option value="3.4">Hyper sphère (Hyper Sphere)</option>
+     <option value="4.6">Ultra sphère (Ultra Sphere)</option>
+     <option value="6">Sphère légendaire (Legendary Sphere)</option>
+    </select></div>
+   <div><label for="lvl">Écart de niveau (Pal − toi) : <span id="lvlV">+2</span></label><input type="range" id="lvl" min="-10" max="20" value="2"></div>
+   <div><label for="pow">Effigies Lifmunk offertes à la Statue de pouvoir : <span id="powV">3</span></label><input type="range" id="pow" min="0" max="20" value="3"></div>
+   <label class="tog"><input type="checkbox" id="back" checked> Lancer dans le dos (bonus arrière)</label>
+   <label class="tog"><input type="checkbox" id="boss"> C'est un Alpha / boss</label>
+  </div>
+  <div class="out">
+   <div>Chance par lancer, à titre indicatif</div>
+   <div class="big" id="capOut">0%</div>
+   <div class="meter"><i id="capBar"></i></div>
+   <div id="capThrows" style="font-weight:800"></div>
+   <ul id="capAdvice"></ul>
+   <div style="font-size:14px;opacity:.85">Modèle simplifié pour comprendre les leviers ; ce n'est pas la formule exacte du jeu. Pour un calcul précis, utilise le calculateur de capture de paldb.cc.</div>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:24px">
+  <div class="card"><h3>Le cercle te parle</h3><p>Le pourcentage affiché au-dessus du Pal quand tu vises est ta vraie chance. Sous 30 %, baisse encore ses PV ou change de sphère plutôt que de spammer.</p></div>
+  <div class="card"><h3>Ne le tue pas</h3><p>Tape avec ton Pal puis finis à la main ou avec une arme faible. Les armes « non létales » (comme le Stun Baton/matraque) ou un Pal faible évitent le coup de trop.</p></div>
+  <div class="card"><h3>10 par espèce</h3><p>La première capture d'une espèce donne un gros bonus d'XP, et des bonus continuent jusqu'à 10 captures. C'est la façon la plus rapide de monter de niveau au début.</p></div>
+  <div class="card"><h3>Les effigies vertes</h3><p>Les petites statues vertes de Lifmunk sont cachées partout (souvent en hauteur). Offre-les à la Statue de pouvoir pour augmenter ta puissance de capture pour toujours.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="stats"><div class="wrap">
+ <h2>Où mettre tes points de stats</h2>
+ <p class="lead">Chaque niveau te donne un point. Ils ne se reprennent que via un objet rare (Potion d'oubli / Bottle of forgetfulness ou équivalent), donc choisis bien.</p>
+ <div class="rows" id="statRows"></div>
+ <p class="note" style="margin-top:14px">Barres = priorité conseillée pour un débutant. L'Attaque n'augmente que tes dégâts à toi, pas ceux de tes Pals.</p>
+</div></section>
+
+<section class="band" id="base"><div class="wrap">
+ <h2>Monter une base qui tourne toute seule</h2>
+ <p class="lead">Ta base produit pendant que tu explores. Bien construite, elle te rend autonome en lingots, nourriture et sphères dès le niveau 15.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+  <div>
+   <h3>Ordre de construction conseillé</h3>
+   <ol class="order" id="buildOrder"></ol>
+  </div>
+  <div style="display:grid;gap:16px;align-content:start">
+   <div class="card"><h3>Choisir l'emplacement</h3><p>Plat, proche d'eau et idéalement de gisements de minerai et de charbon. Les nœuds de ressources dans le rayon de la base sont exploités par tes Pals. Évite les pentes : les Pals se coincent.</p></div>
+   <div class="card"><h3>Nourriture et moral (SAN)</h3><p>Les Pals mangent dans la Boîte de nourriture (Feed Box). Faim et surmenage font chuter le SAN et rendent malades. Lits, source chaude (Hot Spring) et bons plats cuisinés gardent le moral haut.</p></div>
+   <div class="card"><h3>Niveau de base</h3><p>La Palbox propose des missions pour monter la base de niveau : plus de Pals assignés et plus de bases au total. Fais-les tôt, elles sont faciles.</p></div>
+   <div class="card"><h3>Raids</h3><p>Des groupes attaquent parfois la base. Murs, tourelles plus tard, et des Pals combattants dans la base suffisent au début. Garde les ateliers groupés pour les défendre.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+ <h2>Qui fait quoi : les aptitudes de travail</h2>
+ <p class="lead">Chaque Pal a des aptitudes de travail (de 1 à 4 ou 5). Choisis une aptitude pour voir les meilleurs Pals selon ton avancement.</p>
+ <div class="jobs" id="jobs"></div>
+ <div id="jobOut"></div>
+ <p class="note">Noms des Pals en version anglaise. Niveaux d'aptitude indicatifs, vérifiables sur paldb.cc (rubrique Work Suitability).</p>
+</div></section>
+
+<section class="band" id="elements"><div class="wrap">
+ <div class="wheel">
+  <div>
+   <h2>Éléments : qui bat qui</h2>
+   <p class="lead">Un élément fort inflige des dégâts doublés, un élément faible en prend le double. Clique un élément.</p>
+   <div class="els" id="els"></div>
+  </div>
+  <div class="elout" id="elOut" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band" id="breeding"><div class="wrap">
+ <h2>Élevage : la clé des Pals parfaits</h2>
+ <p class="lead">L'élevage te donne des espèces introuvables tôt et te permet de cumuler les meilleurs passifs. Débloque la Ferme d'élevage (Breeding Farm) et lance-toi dès que tu as du lait et des œufs.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+  <div class="card">
+   <h3>Recette du gâteau (Cake)</h3>
+   <p>Le gâteau se cuisine (Cooking Pot) et se dépose dans la boîte de la ferme. Un mâle et une femelle + un gâteau = un œuf.</p>
+   <div class="cake">
+    <span class="ing"><b>5</b> Farine (Flour)</span><span class="ing"><b>8</b> Baies rouges</span><span class="ing"><b>7</b> Lait (Mozzarina)</span><span class="ing"><b>8</b> Œufs (Chikipi)</span><span class="ing"><b>2</b> Miel (Beegarde)</span>
+   </div>
+   <p class="note">Quantités de la recette au lancement du jeu ; vérifie-les dans ton menu de cuisine.</p>
+   <h3 style="margin-top:14px">Comment ça marche</h3>
+   <ul>
+    <li>L'enfant hérite de passifs des parents au hasard : parents avec 4 bons passifs = bon bébé.</li>
+    <li>L'œuf va dans un incubateur (Egg Incubator). La chaleur ou le froid adaptés accélèrent l'éclosion.</li>
+    <li>Des Pals d'espèces différentes peuvent donner une 3e espèce : c'est ce qui sert pour les Pals rares.</li>
+    <li>Nouveau en 1.1 : un œuf « Radiant Mutated » rare peut sortir de l'élevage et donner un individu plus puissant.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Combos célèbres pour débuter</h3>
+   <div class="combo"><b>Penking</b><span>+</span><b>Bushi</b><span>=</span><b class="res">Anubis</b></div>
+   <p>Anubis est le roi du travail manuel (Handiwork 4) et un bon combattant. C'est LE combo à viser dès que tu as les deux parents.</p>
+   <div class="combo"><b>Même espèce</b><span>+</span><b>même espèce</b><span>=</span><b class="res">même espèce</b></div>
+   <p>Deux parents de la même espèce donnent toujours la même : idéal pour empiler des passifs ciblés (Artisan, Serious, Work Slave sur un ouvrier).</p>
+   <p class="note">Pour tous les combos, le calculateur d'élevage de <a href="https://paldb.cc/fr/Breed" target="_blank" rel="noopener">paldb.cc</a> est la référence.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="passives"><div class="wrap">
+ <h2>Compétences passives : garder ou relâcher ?</h2>
+ <p class="lead">Les passifs sont visibles dans la fiche du Pal. Un seul bon passif peut transformer un Pal moyen. Filtre par usage.</p>
+ <div class="chips" id="pasBtns"></div>
+ <div class="scroll"><table class="stack" id="pasTable">
+  <thead><tr><th>Rang</th><th>Passif (EN)</th><th>Effet</th><th>Pour</th></tr></thead><tbody></tbody>
+ </table></div>
+ <p class="note">Valeurs au lancement de la 1.0, arrondies ; elles peuvent varier d'un patch à l'autre. La Table de chirurgie (Pal Surgery Table) permet d'implanter certains passifs plus tard.</p>
+</div></section>
+
+<section class="band" id="explore"><div class="wrap">
+ <h2>Exploration, montures et boss de tour</h2>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+  <div>
+   <h3>Progression des montures</h3>
+   <ol class="order" id="mounts"></ol>
+   <p class="note" style="margin-top:10px">Chaque monture demande une selle (Saddle) débloquée dans l'arbre technologique, puis fabriquée à l'établi.</p>
+  </div>
+  <div>
+   <h3>Tours de boss, niveau conseillé</h3>
+   <div class="tw" id="towers"></div>
+   <p class="note" style="margin-top:10px">Niveaux approximatifs, à adapter à ton équipe. Le combat a un chrono de 10 minutes (v1.1). Depuis la 1.1, battre un chef de tour lance une chaîne de missions pour le recruter avec son Pal.</p>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:24px">
+  <div class="card"><h3>Statues de l'aigle</h3><p>Active chaque Grande statue d'aigle croisée : ce sont tes points de voyage rapide. Plus tu en as, moins tu perds de temps.</p></div>
+  <div class="card"><h3>Alphas et boss de terrain</h3><p>Ils donnent des points de technologie ancienne la première fois, et des pièces de civilisation ancienne. Capture-les si possible : ce sont souvent de bons Pals.</p></div>
+  <div class="card"><h3>Donjons</h3><p>Les entrées de grottes mènent à des donjons temporaires avec coffres et boss. Rentables pour les plans d'armes et les matériaux rares.</p></div>
+  <div class="card"><h3>Température</h3><p>Neige et désert/volcan te blessent sans tenue adaptée. Fabrique l'armure résistante au froid ou à la chaleur avant d'y aller, ou équipe un Pal avec un bonus de résistance.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap">
+ <h2>Astuces pour avancer vite et bien</h2>
+ <div class="tipbar">
+  <input id="tipQ" type="search" placeholder="Chercher une astuce (ex. : minerai, sphère, nuit)" aria-label="Chercher une astuce">
+  <button class="btn" id="tipRand">Astuce au hasard</button>
+ </div>
+ <div class="chips" id="tipCats"></div>
+ <div class="luck" id="luck" aria-live="polite"></div>
+ <div class="tipgrid" id="tipGrid"></div>
+ <p class="note" id="tipCount" style="margin-top:12px"></p>
+ <div class="new">
+  <h3>Nouveautés utiles de la version 1.1</h3>
+  <ul>
+   <li>File de production (Production Queue) : tu peux mettre en file des objets même sans tous les matériaux.</li>
+   <li>Filtres par objet dans les coffres : un coffre pour le minerai, un pour la nourriture, etc.</li>
+   <li>Nager ne consomme plus d'endurance, et rester immobile dans l'eau la régénère.</li>
+   <li>Utiliser des objets sur les Pals stockés dans la Palbox depuis la base, et mettre les œufs des coffres directement dans les incubateurs.</li>
+   <li>Enregistrer des équipes de Pals de base et les changer d'un coup depuis la Palbox.</li>
+   <li>Réparation continue des structures en maintenant le bouton.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="mistakes"><div class="wrap">
+ <h2>Les erreurs qui font perdre des heures</h2>
+ <div class="grid" id="mistakeGrid"></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+ <h2>Quiz : es-tu prêt à partir ?</h2>
+ <p class="lead">8 questions pour vérifier que tu as retenu l'essentiel.</p>
+ <div class="q" id="q" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="glossary"><div class="wrap">
+ <h2>Lexique</h2>
+ <p class="lead">Les termes que tu croiseras partout, avec leur nom anglais pour chercher sur les wikis.</p>
+ <dl id="gloss"></dl>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+ <p><b>Pour aller plus loin :</b> <a href="https://paldb.cc/fr/" target="_blank" rel="noopener">paldb.cc</a> (base de données, carte, calculateurs d'élevage et de capture).</p>
+ <p class="note" style="color:#c7dcf2">Guide non officiel écrit pour la version 1.x (décembre 2026). Les noms de Pals et d'objets sont ceux de la version anglaise ; les chiffres peuvent bouger avec les patchs. Ta progression est enregistrée uniquement dans ce navigateur.</p>
+ <button class="btn" id="reset" style="border-color:#fff;color:#fff">Remettre ma progression à zéro</button>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let store={done:{},step:0,phase:0};
+try{const s=JSON.parse(localStorage.getItem('pw-guide')||'null');if(s)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('pw-guide',JSON.stringify(store))}catch(e){}};
+
+/* ---------- STEPS ---------- */
+const STEPS=[
+ {t:'Réglages du monde',b:`<p>Avant de lancer, regarde les <b>paramètres du monde</b> (World Settings). Pour une première partie, garde la difficulté normale : le jeu est pensé pour ça.</p><ul><li>Envie d'aller plus vite ? Augmente un peu le taux d'XP et le taux de capture.</li><li>Pénalité de mort : par défaut tu lâches tes objets (pas ton équipement) là où tu meurs. Tu peux retourner les chercher.</li><li>En multi, crée un serveur dédié ou un monde coop : la progression des bases est partagée.</li></ul>`,w:'Tu pourras modifier la plupart de ces réglages plus tard, sauf certains en multijoueur.'},
+ {t:'Ramasse tout',b:`<p>Tu commences les mains vides sur le Plateau des débuts (Plateau of Beginnings). Ramasse :</p><ul><li><b>Bois</b> : tape les arbres.</li><li><b>Pierre</b> : tape les rochers, ramasse les cailloux au sol.</li><li><b>Fibres</b> : en frappant les arbres et les buissons.</li><li><b>Fragments de Paldium</b> : les rochers bleutés, surtout près des rivières. Indispensables pour les sphères !</li></ul>`,w:'Le Paldium est la ressource n°1 du début : ramasse-en dès que tu en vois.'},
+ {t:'Premiers objets',b:`<p>Ouvre le menu de technologie et débloque dans l'ordre :</p><ul><li><b>Établi primitif</b> (Primitive Workbench).</li><li><b>Sphère Pal</b> (Pal Sphere) et un <b>gourdin en bois</b> ou une hache.</li><li><b>Palbox</b> : c'est le cœur de ta base, elle définit sa zone.</li></ul><p>Fabrique 5 à 10 sphères tout de suite.</p>`,w:'La Palbox sert aussi de point de réapparition et de stockage de tous tes Pals.'},
+ {t:'Premières captures',b:`<p>Autour du départ : Lamball, Cattiva, Chikipi, Lifmunk, Foxparks, Sparkit, Pengullet, Tanzee… Ils sont faibles : 2 ou 3 coups puis sphère.</p><ul><li>Capture <b>un de chaque</b> : la première capture rapporte beaucoup d'XP.</li><li>Lance <b>dans le dos</b> pour un bonus de capture.</li><li>Garde les doublons : ils serviront à la base ou au Condensateur.</li></ul>`,w:'Ton niveau va grimper très vite rien qu’en capturant des espèces nouvelles.'},
+ {t:'Pose ta base',b:`<p>Pose ta Palbox sur un terrain plat près d'eau, puis :</p><ul><li>Un <b>lit de paille</b> pour toi et la <b>Boîte de nourriture</b>.</li><li>Une <b>plantation de baies</b> (Berry Plantation) dès qu'elle est débloquée.</li><li>Un <b>coffre</b> en bois.</li><li>Dépose 3 à 5 Pals dans la base : ils coupent, minent, portent et fabriquent.</li></ul>`,w:'Lance une fabrication à l’établi : tes Pals avec Handiwork la terminent pour toi.'},
+ {t:'Statue de l’aigle',b:`<p>Repère la grande statue d'aigle près du point de départ et <b>active-la</b>. Fais-le pour chaque statue croisée : c'est ton voyage rapide.</p><ul><li>Tu peux aussi voyager vers ta Palbox.</li><li>Regarde la carte : les icônes de boss Alpha et les tours y apparaissent.</li></ul>`,w:'Gagner du temps de trajet, c’est gagner des heures sur la partie.'},
+ {t:'Les effigies vertes',b:`<p>Cherche les <b>effigies de Lifmunk</b> (petites statues vertes brillantes). Dès que tu débloques la <b>Statue de pouvoir</b> (Statue of Power), offre-les pour augmenter ta puissance de capture.</p><ul><li>Elles sont souvent sur des rochers, en haut des falaises, près des ruines.</li><li>La même statue sert aussi à renforcer tes Pals avec des Âmes de Pal (Pal Souls).</li></ul>`,w:'Chaque niveau de capture te fait économiser des dizaines de sphères.'},
+ {t:'Premier Alpha',b:`<p>Vers le niveau 8 à 12, affronte un premier <b>boss Alpha</b> facile près du départ (icône sur la carte).</p><ul><li>Prends 2 ou 3 Pals, de la nourriture cuite et plusieurs sphères.</li><li>Affaiblis-le puis tente la capture : les Alphas capturés sont plus grands et plus forts.</li><li>Récompense : points de technologie ancienne et pièces de civilisation ancienne.</li></ul>`,w:'Tu as maintenant toutes les bases. Passe à la feuille de route ci-dessous.'}
+];
+const stepsEl=$('steps'),stage=$('stage');
+const renderSteps=()=>{
+ stepsEl.innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}" class="${i===store.step?'on':''} ${i<store.step?'done':''}" aria-current="${i===store.step}"><span>${i+1}</span>${s.t}</button></li>`).join('');
+ const s=STEPS[store.step];
+ stage.innerHTML=`<div class="note" style="font-weight:800">Étape ${store.step+1} sur ${STEPS.length}</div><h3 style="font-size:28px">${s.t}</h3>${s.b}<div class="why"><b>Pourquoi :</b> ${s.w}</div><div class="nav2"><button class="btn" id="prevS" ${store.step===0?'disabled':''}>Précédent</button><button class="btn on" id="nextS">${store.step===STEPS.length-1?'Vers la feuille de route':'Étape suivante'}</button></div>`;
+};
+const goStep=i=>{store.step=Math.max(0,Math.min(STEPS.length-1,i));save();renderSteps()};
+stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goStep(+b.dataset.i)});
+stage.addEventListener('click',e=>{
+ if(e.target.id==='prevS')goStep(store.step-1);
+ if(e.target.id==='nextS'){if(store.step===STEPS.length-1)location.hash='#roadmap';else goStep(store.step+1)}
+});
+$('start').addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')goStep(store.step+1);if(e.key==='ArrowLeft')goStep(store.step-1)});
+renderSteps();
+
+/* ---------- ROADMAP ---------- */
+const PH=[
+ {n:'Niv. 1 à 10',g:'Survivre et poser les bases',tech:['Établi primitif, Palbox, Sphère Pal','Plantation de baies, Boîte de nourriture','Four primitif (Primitive Furnace) pour les lingots','Selle de ta première monture'],todo:['Capturer 10 espèces différentes','Poser ta Palbox et 4 Pals à la base','Fabriquer un arc ou une lance et une armure de tissu','Activer 3 statues de l’aigle','Offrir tes premières effigies Lifmunk','Battre et capturer un premier Alpha','Fabriquer des Méga sphères']},
+ {n:'Niv. 10 à 20',g:'Lingots et première tour',tech:['Lingots de fer : armes et outils en métal','Moulin et four de cuisine (Mill, Cooking Pot)','Ferme d’élevage (Breeding Farm)','Selle d’un Pal volant (ex. Nitewing)'],todo:['Produire des lingots de fer en continu','Avoir un ranch (Lamball, Chikipi) et un champ de blé','Obtenir une monture volante','Fabriquer le premier fusil ou une arbalète','Battre Zoe & Grizzbolt (tour du Rayne Syndicate)','Faire 2 donjons']},
+ {n:'Niv. 20 à 30',g:'Une base efficace et l’élevage',tech:['Giga puis Hyper sphères','Armure résistante au froid / à la chaleur','Centrale électrique (Power Generator)','Incubateur et premiers gâteaux'],todo:['Lancer la production de gâteaux','Faire éclore un Anubis (Penking + Bushi)','Construire une 2e base sur un gisement de minerai','Battre Lily & Lyleen','Monter le niveau de la base via les missions de la Palbox','Avoir des Pals avec Artisan ou Serious à la base']},
+ {n:'Niv. 30 à 40',g:'Technologie moderne',tech:['Pal Metal / lingots raffinés','Armes à feu avancées','Usines et chaînes de production','Ultra sphères'],todo:['Produire du charbon et du soufre automatiquement','Obtenir une monture volante rapide','Battre Axel & Orserk','Équiper une équipe de 5 Pals de niveau 35+','Condenser un Pal de combat en 4 étoiles']},
+ {n:'Niv. 40 à 50',g:'Les grosses tours',tech:['Équipement légendaire (plans de boss/donjons)','Sphères légendaires','Pal Surgery Table et Statue de pouvoir boostée'],todo:['Battre Marcus & Faleris','Battre Victor & Shadowbeak','Avoir une équipe d’élevage avec 4 passifs de combat','Explorer les îles annexes (Sakurajima, Feybreak)']},
+ {n:'Niv. 50 et plus',g:'Fin de jeu',tech:['Technologies anciennes de fin de jeu','Matériaux de l’Arbre-Monde (World Tree)','Laboratoire interdit (après Astralym, v1.1)'],todo:['Battre les chefs de Sakurajima et de Feybreak','Atteindre l’Arbre-Monde','Recruter les chefs de tour (missions v1.1)','Tenter les difficultés Hard puis Extreme']}
+];
+const tid=(p,i)=>`p${p}t${i}`;
+const ALL=PH.flatMap((p,pi)=>p.todo.map((_,i)=>tid(pi,i)));
+$('phaseBtns').innerHTML=PH.map((p,i)=>`<button class="btn" role="tab" id="pb${i}" data-i="${i}">${p.n}</button>`).join('');
+$('phases').innerHTML=PH.map((p,pi)=>`<div class="phase" id="ph${pi}" role="tabpanel"><div><h3>${p.g} <span class="pct" id="pp${pi}"></span></h3><ul class="todo">${p.todo.map((t,i)=>`<li><label><input type="checkbox" id="${tid(pi,i)}"><span>${t}</span></label></li>`).join('')}</ul></div><div class="phaseinfo"><h3>Technologies à débloquer en priorité</h3><ul>${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul><p class="note" style="margin:0">Garde toujours des points de technologie ancienne pour les objets de confort : sacs, selles, sphères avancées.</p></div></div>`).join('');
+const setPhase=i=>{store.phase=i;save();PH.forEach((_,j)=>{$('ph'+j).classList.toggle('on',j===i);$('pb'+j).classList.toggle('on',j===i);$('pb'+j).setAttribute('aria-selected',j===i)})};
+$('phaseBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPhase(+b.dataset.i)});
+const refresh=()=>{
+ ALL.forEach(id=>$(id).checked=!!store.done[id]);
+ PH.forEach((p,pi)=>{const n=p.todo.filter((_,i)=>store.done[tid(pi,i)]).length;$('pp'+pi).textContent=`${n}/${p.todo.length}`});
+ const n=ALL.filter(id=>store.done[id]).length,pc=Math.round(n/ALL.length*100);
+ $('pctHero').textContent=pc+'%';$('barHero').style.width=pc+'%';
+};
+$('phases').addEventListener('change',e=>{if(e.target.type==='checkbox'){store.done[e.target.id]=e.target.checked;save();refresh()}});
+setPhase(store.phase||0);refresh();
+$('reset').addEventListener('click',()=>{store={done:{},step:0,phase:0};save();refresh();renderSteps();setPhase(0)});
+
+/* ---------- CAPTURE SIM ---------- */
+const capture=()=>{
+ const hp=+$('hp').value,sp=+$('sphere').value,lv=+$('lvl').value,pw=+$('pow').value,back=$('back').checked,boss=$('boss').checked;
+ $('hpV').textContent=hp+'%';$('lvlV').textContent=(lv>0?'+':'')+lv;$('powV').textContent=pw;
+ let base=0.16*sp*(1+pw*0.05)*(1+(100-hp)/100*1.6);
+ base*=Math.pow(0.93,Math.max(0,lv));if(lv<0)base*=1+(-lv)*0.03;
+ if(back)base*=1.3;if(boss)base*=0.35;
+ const p=Math.max(0.01,Math.min(0.99,base));
+ $('capOut').textContent=Math.round(p*100)+'%';$('capBar').style.width=Math.round(p*100)+'%';
+ const n=Math.ceil(Math.log(0.1)/Math.log(1-p));
+ $('capThrows').textContent=p>=0.9?'Presque assuré en un lancer.':`Environ ${n} lancer${n>1?'s':''} pour être sûr à 90 %.`;
+ const adv=[];
+ if(hp>35)adv.push('Baisse encore ses PV : c’est le levier le plus fort.');
+ if(!back)adv.push('Contourne-le et lance dans le dos.');
+ if(lv>5)adv.push('Le Pal est bien plus fort que toi : passe à une sphère supérieure.');
+ if(pw<5)adv.push('Cherche des effigies Lifmunk pour monter ta puissance de capture.');
+ if(boss)adv.push('Les Alphas résistent : prévois 5 à 10 sphères de bon niveau.');
+ if(!adv.length)adv.push('Conditions idéales, lance !');
+ $('capAdvice').innerHTML=adv.map(a=>`<li>${a}</li>`).join('');
+};
+['hp','sphere','lvl','pow','back','boss'].forEach(id=>$(id).addEventListener('input',capture));capture();
+
+/* ---------- STATS ---------- */
+const ST=[['Poids (Weight)',95,'Le meilleur choix du début : porter plus = moins d’allers-retours à la base.'],['Endurance (Stamina)',85,'Sprint, escalade, vol et nage plus longs. Indispensable pour explorer et planer.'],['PV (HP)',60,'Quelques points pour survivre aux Alphas et aux chutes.'],['Attaque (Attack)',35,'Utile si tu joues beaucoup aux armes à feu, mais tes Pals font le gros du travail.'],['Vitesse de travail',8,'Presque inutile : ce sont tes Pals qui fabriquent.']];
+$('statRows').innerHTML=ST.map(s=>`<div class="row"><b>${s[0]}</b><div class="b"><i style="width:${s[1]}%"></i></div><small>${s[2]}</small></div>`).join('');
+
+/* ---------- BUILD ORDER ---------- */
+const BO=[['Palbox','Délimite la base, stocke tes Pals, point de réapparition.'],['Lits de paille pour Pals + Boîte de nourriture','Sans lit ni nourriture, le moral s’effondre.'],['Plantation de baies','Nourriture automatique. Il faut un Pal Planting, Watering et Gathering.'],['Coffres + établi','Fabrique en arrière-plan grâce aux Pals Handiwork.'],['Four primitif','Lingots de fer avec un Pal Kindling (Foxparks).'],['Ranch','Lamball (laine), Chikipi (œufs), Mozzarina (lait), Vixy (sphères).'],['Champ de blé + moulin + marmite','Farine, pain, puis gâteaux pour l’élevage.'],['Source chaude et murs','Moral au top, et protection contre les raids.']];
+$('buildOrder').innerHTML=BO.map(b=>`<li><div><b>${b[0]}</b>${b[1]}</div></li>`).join('');
+
+/* ---------- WORK ---------- */
+const JOBS=[
+ ['Kindling','Allumage','#e8562a','Fours, marmite, fonderies.',[['Foxparks',1],['Rooby',1]],[['Arsox',2],['Wixen',2]],[['Faleris',3],['Blazamut',4]]],
+ ['Watering','Arrosage','#1d8fe0','Arroser les cultures, produire de l’eau.',[['Pengullet',1],['Teafant',1]],[['Penking',2],['Surfent',2]],[['Azurobe',3],['Jormuntide',4]]],
+ ['Planting','Semis','#5aa83c','Planter dans les champs.',[['Lifmunk',1],['Tanzee',1]],[['Robinquill',2],['Dinossom',2]],[['Wumpo Botan',3],['Lyleen',4]]],
+ ['Electricity','Électricité','#e8b400','Alimenter générateurs et machines.',[['Sparkit',1],['Jolthog',1]],[['Rayhound',2],['Dazzi',1]],[['Grizzbolt',3],['Orserk',4]]],
+ ['Handiwork','Artisanat','#8a5cd6','Fabriquer à l’établi : le plus important !',[['Lifmunk',1],['Tanzee',1]],[['Penking',2],['Wixen',2]],[['Anubis',4],['Lyleen',3]]],
+ ['Gathering','Récolte','#3aa58a','Récolter baies, cultures et objets au sol.',[['Lifmunk',1],['Tanzee',1]],[['Verdash',3],['Robinquill',1]],[['Lyleen',2],['Mossanda',1]]],
+ ['Lumbering','Bûcheronnage','#8a5a2b','Abattre les arbres de la base.',[['Tanzee',1],['Lifmunk',1]],[['Eikthyrdeer',2],['Verdash',2]],[['Mammorest',2],['Warsect',3]]],
+ ['Mining','Minage','#7d8794','Pierre, minerai, charbon, Paldium.',[['Rushoar',1],['Tombat',2]],[['Digtoise',3],['Dumud',2]],[['Blazamut',3],['Astegon',4]]],
+ ['Medicine','Pharmacie','#d6487a','Fabriquer des remèdes.',[['Lifmunk',1],['Flopie',1]],[['Felbat',3],['Lovander',2]],[['Vaelet',3],['Lyleen',3]]],
+ ['Cooling','Refroidissement','#5cc7e8','Glacière et réfrigérateur : la nourriture se garde.',[['Pengullet',1],['Chillet',1]],[['Penking',2],['Reindrix',2]],[['Wumpo',2],['Frostallion',4]]],
+ ['Transporting','Transport','#c27b1f','Ramener les ressources aux coffres.',[['Lamball',1],['Vixy',1]],[['Anubis',2],['Wumpo',4]],[['Orserk',3],['Mammorest',1]]],
+ ['Farming','Élevage au ranch','#e07b4a','Produit un objet au ranch.',[['Chikipi','œufs'],['Lamball','laine']],[['Mozzarina','lait'],['Beegarde','miel']],[['Vixy','sphères'],['Woolipop','barbe à papa']]]
+];
+let job=4;
+const rj=()=>{
+ $('jobs').innerHTML=JOBS.map((j,i)=>`<button class="job ${i===job?'on':''}" data-i="${i}" aria-pressed="${i===job}"><i style="background:${j[2]}"></i>${j[1]}</button>`).join('');
+ const j=JOBS[job],col=(h,a)=>`<div class="tier"><h3>${h}</h3>${a.map(p=>`<div class="pal"><span>${p[0]}</span><span class="lv">${typeof p[1]==='number'?'Niv. '+p[1]:p[1]}</span></div>`).join('')}</div>`;
+ $('jobOut').innerHTML=`<p class="jobdesc"><b style="color:${j[2]}">${j[1]} (${j[0]})</b> : ${j[3]}</p><div class="tiers">${col('Début de partie',j[4])}${col('Milieu de partie',j[5])}${col('Fin de partie',j[6])}</div>`;
+};
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){job=+b.dataset.i;rj()}});rj();
+
+/* ---------- ELEMENTS ---------- */
+const EL={Neutre:['#9a9a8e',[],['Ténèbres']],Feu:['#e8562a',['Plante','Glace'],['Eau']],Eau:['#1d8fe0',['Feu'],['Électrique']],Plante:['#4fae3a',['Terre'],['Feu']],'Électrique':['#e0a800',['Eau'],['Terre']],Glace:['#43b5d8',['Dragon'],['Feu']],Terre:['#a0703a',['Électrique'],['Plante']],'Ténèbres':['#5b3d8f',['Neutre'],['Dragon']],Dragon:['#7d4fd0',['Ténèbres'],['Glace']]};
+let el='Feu';
+const pill=n=>`<span class="pill" style="background:${EL[n][0]}">${n}</span>`;
+const re=()=>{
+ const d=EL[el],rel=new Set([el,...d[1],...d[2]]);
+ $('els').innerHTML=Object.keys(EL).map(n=>`<button class="el ${n===el?'on':''} ${rel.has(n)?'':'dim'}" style="background:${EL[n][0]}" data-n="${n}" aria-pressed="${n===el}">${n}</button>`).join('');
+ $('elOut').innerHTML=`<h3 style="font-size:30px">${pill(el)}</h3><div class="r"><b>Fort contre (×2) :</b> ${d[1].length?d[1].map(pill).join(''):'<span>aucun</span>'}</div><div class="r"><b>Faible contre (×2 subis) :</b> ${d[2].map(pill).join('')}</div><p class="note" style="margin-top:12px">Les Pals à double élément cumulent forces et faiblesses. Les compétences actives ont leur propre élément : un Pal Feu peut porter une attaque Glace.</p><p class="note" style="margin:0">Le cycle : Feu → Plante → Terre → Électrique → Eau → Feu, Feu → Glace → Dragon → Ténèbres → Neutre.</p>`;
+};
+$('els').addEventListener('click',e=>{const b=e.target.closest('button');if(b){el=b.dataset.n;re()}});re();
+
+/* ---------- PASSIVES ---------- */
+const PAS=[
+ ['S','Legend','+20 % attaque et défense, +15 % vitesse (légendaires)','Combat'],
+ ['S','Lucky','+15 % attaque et vitesse de travail (Pals chanceux à paillettes)','Combat,Travail'],
+ ['S','Artisan','+50 % vitesse de travail','Travail'],
+ ['A','Musclehead','+30 % attaque, −50 % vitesse de travail','Combat'],
+ ['A','Ferocious','+20 % attaque','Combat'],
+ ['A','Work Slave','+30 % vitesse de travail, −30 % attaque','Travail'],
+ ['A','Serious','+20 % vitesse de travail','Travail'],
+ ['A','Swift','+30 % vitesse de déplacement','Monture'],
+ ['A','Infinite Stamina','+50 % endurance maximale','Monture'],
+ ['A','Diet Lover','−15 % appétit (mange moins)','Travail'],
+ ['B','Runner','+20 % vitesse de déplacement','Monture'],
+ ['B','Burly Body','+20 % défense','Combat'],
+ ['B','Positive Thinker','SAN baisse plus lentement','Travail'],
+ ['B','Nimble','+10 % vitesse de déplacement','Monture'],
+ ['B','Hard Skin / Tough','+10 % défense','Combat'],
+ ['X','Slacker','−30 % vitesse de travail : à relâcher','À éviter'],
+ ['X','Glutton','Appétit fortement augmenté','À éviter'],
+ ['X','Coward','−10 % attaque','À éviter'],
+ ['X','Unstable','SAN baisse plus vite','À éviter'],
+ ['X','Bottomless Stomach','Appétit nettement augmenté','À éviter']
+];
+const PC=['Tous','Combat','Travail','Monture','À éviter'];let pc='Tous';
+const rp=()=>{
+ $('pasBtns').innerHTML=PC.map(c=>`<button class="btn ${c===pc?'on':''}" data-c="${c}" aria-pressed="${c===pc}">${c}</button>`).join('');
+ $('pasTable').tBodies[0].innerHTML=PAS.filter(p=>pc==='Tous'||p[3].split(',').includes(pc)).map(p=>`<tr><td class="rank r${p[0]}">${p[0]==='X'?'Non':p[0]}</td><td><b>${p[1]}</b></td><td>${p[2]}</td><td>${p[3].replace(',',', ')}</td></tr>`).join('');
+};
+$('pasBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pc=b.dataset.c;rp()}});rp();
+
+/* ---------- MOUNTS / TOWERS ---------- */
+const MO=[['Niv. 6 à 10 : Direhowl, Melpaca','Monture terrestre rapide, change ta vie dès le début.'],['Niv. 12 à 15 : Eikthyrdeer','Double saut et bonus pour couper le bois.'],['Niv. 15 à 20 : Nitewing','Ta première monture volante. Priorité absolue.'],['Niv. 25 à 35 : Vanwyrm, Ragnahawk, Beakon','Vol plus rapide, attaques montées.'],['Fin de jeu : Jetragon et autres légendaires','Les montures volantes les plus rapides du jeu.']];
+$('mounts').innerHTML=MO.map(m=>`<li><div><b>${m[0]}</b>${m[1]}</div></li>`).join('');
+const TW=[['Zoe & Grizzbolt','Rayne Syndicate',15],['Lily & Lyleen','Free Pal Alliance',30],['Axel & Orserk','Brothers of the Eternal Pyre',38],['Marcus & Faleris','PIDF',45],['Victor & Shadowbeak','PAL Genetic Research Unit',50],['Saya & Selyne','Moonflowers (Sakurajima)',53],['Bjorn & Bastigor','Feybreak',58],['Auri & Shaolong','Azure Covenant',62]];
+$('towers').innerHTML=TW.map(t=>`<div class="twr"><div><strong>${t[0]}</strong><small>${t[1]}</small></div><div class="b"><i style="width:${t[2]/65*100}%"></i></div><b>~${t[2]}</b></div>`).join('');
+
+/* ---------- TIPS ---------- */
+const TIPS=[
+ ['Capture','Capture tout ce qui bouge','Chaque nouvelle espèce donne un gros bonus d’XP, puis des bonus jusqu’à 10 captures. Au début, capturer rapporte plus que combattre.'],
+ ['Capture','Le dos, toujours','Lancer la sphère dans le dos du Pal donne un bonus de capture. Approche-toi accroupi.'],
+ ['Capture','Ne gaspille pas les grosses sphères','Garde les sphères chères pour les Alphas et les Pals rares. Les Pals communs se prennent avec des sphères basiques à faibles PV.'],
+ ['Capture','La nuit, la plupart dorment','Beaucoup de Pals dorment la nuit : plus faciles à approcher par derrière. Les nocturnes, eux, sortent.'],
+ ['Capture','Les Pals chanceux brillent','Un Pal à paillettes (Lucky) est plus grand et a le passif Lucky. Capture-le toujours.'],
+ ['Capture','Monte ta puissance de capture','Effigies Lifmunk + Statue de pouvoir : chaque niveau augmente tes chances partout.'],
+ ['Base','Assigne les bons Pals','Un Pal travaille sur ses aptitudes. Regarde la fiche (icônes de travail) avant de le mettre à la base.'],
+ ['Base','Fabrique en arrière-plan','Lance une grosse commande à l’établi et pars explorer : les Pals Handiwork la terminent.'],
+ ['Base','La file de production (v1.1)','Active la file de production : tu peux mettre des objets en attente même sans tous les matériaux.'],
+ ['Base','Un coffre par catégorie','Avec les filtres de coffres (v1.1), range minerai, bois, nourriture séparément : les Pals transporteurs trient pour toi.'],
+ ['Base','Glacière tôt','Une glacière (Cooler Box) avec un Pal Cooling évite que la nourriture pourrisse.'],
+ ['Base','Plusieurs bases spécialisées','Une base « nourriture et élevage », une base « minerai et lingots » près d’un gros gisement, une base « charbon/soufre » plus tard.'],
+ ['Base','Les murs anti-coincement','Les Pals se coincent sur les pentes et dans les coins. Pose des fondations pour aplanir le sol.'],
+ ['Base','Le moral avant tout','Un Pal avec un SAN bas travaille mal et tombe malade. Lits, source chaude, bons plats : ça paie.'],
+ ['Base','Soigne les Pals malades','Les ulcères, dépression ou fractures se soignent avec des remèdes fabriqués au poste de médecine.'],
+ ['Base','Garde la base légère','Trop de Pals et de bâtiments = baisse de performance. Ne garde que les Pals utiles.'],
+ ['Progression','Débloque les points de techno avec discernement','Points de technologie à chaque niveau, points anciens sur les boss. Priorise le confort : sacs, sphères, selles, fours.'],
+ ['Progression','Le Condensateur','Le Condensateur d’essence (Pal Essence Condenser) fusionne les doublons d’une espèce pour lui ajouter des étoiles et des stats.'],
+ ['Progression','Âmes de Pal','Les Âmes de Pal (Pal Souls), trouvées sur la carte, s’utilisent à la Statue de pouvoir pour augmenter PV, attaque, défense ou travail d’un Pal.'],
+ ['Progression','Vends les surplus','Revends les Pals en trop aux marchands de Pals et les butins inutiles aux marchands errants pour avoir de l’or.'],
+ ['Progression','Missions de la Palbox','Elles montent le niveau de la base : plus de Pals, plus de bases. Fais-les tôt.'],
+ ['Progression','Les quêtes des PNJ','Les PNJ des villages donnent des missions secondaires avec récompenses utiles : parle à tout le monde.'],
+ ['Progression','Les notes de journal','Les journaux trouvés en route racontent l’histoire et pointent parfois vers des lieux intéressants.'],
+ ['Combat','Joue sur les éléments','Prends une équipe qui couvre plusieurs éléments et change de Pal avant un boss.'],
+ ['Combat','Esquive','La roulade d’esquive rend invulnérable un court instant. Contre les Alphas, c’est vital.'],
+ ['Combat','Attaques montées','Certaines montures attaquent pendant que tu les chevauches : très fort contre les boss.'],
+ ['Combat','Utilise ta compétence partenaire','Chaque Pal a une compétence partenaire (bouclier de Lamball, lance-flammes de Foxparks…). Teste-les toutes.'],
+ ['Combat','Rappelle ton Pal','Un Pal KO met du temps à revenir. Rappelle-le à faible vie, avant qu’il ne tombe.'],
+ ['Combat','Mange cuit','La nourriture cuite rend bien plus de vie et donne souvent des bonus. Évite de manger cru.'],
+ ['Combat','Réinitialise les compétences actives','Avec les fruits de compétence (Skill Fruit), apprends les meilleures attaques à tes Pals de combat.'],
+ ['Exploration','Active toutes les statues','Statues d’aigle = voyage rapide. La première chose à faire dans une nouvelle zone.'],
+ ['Exploration','Le grappin','Le pistolet grappin est un énorme gain de mobilité en début de partie.'],
+ ['Exploration','Planer','Avec un parachute ou un Pal planeur dans l’équipe, saute des hauteurs pour traverser la carte. Le Wing Pack (v1.1) ne consomme plus d’endurance en simple vol plané.'],
+ ['Exploration','Coffres et donjons','Les coffres dorés et les donjons donnent des plans d’armes rares. Note ceux que tu ouvres.'],
+ ['Exploration','Prépare la température','Froid et chaud blessent : armure adaptée, plats épicés ou glacés, ou un Pal à bonus de résistance.'],
+ ['Exploration','Surveille ton poids','Au-delà de ta limite de poids, tu deviens lent. Le Pal Cattiva dans l’équipe augmente ta capacité.'],
+ ['Exploration','Récupère ton cadavre','Après une mort, ton sac est là où tu es tombé. Retourne vite le chercher.'],
+ ['Exploration','Météorites','Quand une météorite tombe, fonce : elle contient des minerais rares.'],
+ ['Élevage','Garde tes bons parents','Un mâle et une femelle avec les passifs que tu veux = usine à bébés parfaits.'],
+ ['Élevage','Chauffe ou refroidis les œufs','Chaque œuf préfère une température : regarde l’indicateur de l’incubateur.'],
+ ['Élevage','Ranch complet = gâteaux','Lamball, Chikipi, Mozzarina, Beegarde et un champ de blé suffisent pour produire des gâteaux en continu.'],
+ ['Élevage','Œufs sauvages','Les œufs trouvés dans la nature peuvent contenir des Pals rares : fais-les tous éclore.'],
+ ['Multijoueur','Partagez les rôles','Un joueur explore et capture, l’autre gère la base et l’élevage : la progression est bien plus rapide.'],
+ ['Multijoueur','Guilde','En multi, rejoignez la même guilde pour partager bases et Pals de base.'],
+ ['Exploration','Nager sans peur','Depuis la 1.1, nager ne consomme plus d’endurance : les traversées à la nage sont sûres.'],
+ ['Capture','Recrute les chefs de tour','Depuis la 1.1, battre un chef de tour lance une chaîne de missions pour le recruter avec son Pal.'],
+ ['Progression','Équipe de base enregistrée','Enregistre plusieurs équipes de Pals de base dans la Palbox (v1.1) et change-les d’un clic selon tes besoins.'],
+ ['Combat','Monte ton équipe avec toi','Les Pals de l’équipe gagnent de l’XP avec toi. Fais tourner ceux que tu veux faire monter.'],
+ ['Base','Le Paldium automatique','Mets un Pal mineur près d’un rocher de Paldium dans la base, ou fabrique-le via un concasseur plus tard.'],
+ ['Progression','Ne rush pas les tours','Monter 3 ou 4 niveaux au-dessus du niveau conseillé rend les tours bien plus faciles. Prépare de la nourriture.'],
+ ['Exploration','Repère les icônes','Sur la carte, les crânes signalent des boss. Les points d’interrogation des zones non explorées cachent effigies et coffres.']
+];
+const TC=['Toutes',...new Set(TIPS.map(t=>t[0]))];let tc='Toutes';
+const rt=()=>{
+ const q=$('tipQ').value.trim().toLowerCase();
+ $('tipCats').innerHTML=TC.map(c=>`<button class="btn ${c===tc?'on':''}" data-c="${c}" aria-pressed="${c===tc}">${c}</button>`).join('');
+ const L=TIPS.filter(t=>(tc==='Toutes'||t[0]===tc)&&(!q||(t[1]+' '+t[2]).toLowerCase().includes(q)));
+ $('tipGrid').innerHTML=L.map(t=>`<article class="tip"><span class="tag">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p></article>`).join('');
+ $('tipCount').textContent=`${L.length} astuce${L.length>1?'s':''} affichée${L.length>1?'s':''} sur ${TIPS.length}.`;
+};
+$('tipCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tc=b.dataset.c;rt()}});
+$('tipQ').addEventListener('input',rt);
+$('tipRand').addEventListener('click',()=>{const t=TIPS[Math.floor(Math.random()*TIPS.length)];const l=$('luck');l.classList.add('on');l.innerHTML=`<h3>${esc(t[1])}</h3><p style="margin:0">${esc(t[2])}</p>`});
+rt();
+
+/* ---------- MISTAKES ---------- */
+const MS=[['Tuer au lieu de capturer','Tu perds un énorme bonus d’XP et un ouvrier potentiel.'],['Mettre des points en vitesse de travail','Ce sont tes Pals qui fabriquent. Poids et endurance d’abord.'],['Une base sur une pente','Les Pals se coincent et ne travaillent plus. Choisis du plat.'],['Oublier la nourriture','Pals affamés = SAN bas = malades = base à l’arrêt.'],['Ignorer les effigies Lifmunk','Ta puissance de capture reste faible et tu gaspilles des sphères.'],['Foncer dans le froid sans tenue','Tu perds de la vie en continu et tu meurs loin de ta base.'],['Trop de Pals à la base','Ils mangent tout et se gênent. Garde les meilleurs pour chaque tâche.'],['Garder des passifs négatifs','Un ouvrier Slacker travaille 30 % moins vite. Remplace-le.'],['Négliger les statues d’aigle','Des heures perdues en trajets à pied.']];
+$('mistakeGrid').innerHTML=MS.map(m=>`<div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+
+/* ---------- QUIZ ---------- */
+const QZ=[
+ ['Quelle ressource sert à fabriquer les Sphères Pal au début ?',['Le charbon','Les fragments de Paldium','Le cuir','La laine'],1,'Le Paldium se trouve dans les rochers bleutés, surtout près des rivières.'],
+ ['Où mettre ses premiers points de stats ?',['Vitesse de travail','Attaque','Poids et endurance','Tout en PV'],2,'Porter plus et courir plus longtemps accélère toute la progression.'],
+ ['Que faire des effigies vertes de Lifmunk ?',['Les vendre','Les offrir à la Statue de pouvoir','Les poser à la base','Les manger'],1,'Elles augmentent ta puissance de capture de façon permanente.'],
+ ['Quel élément est fort contre l’Eau ?',['Feu','Plante','Électrique','Terre'],2,'Électrique bat Eau, mais Terre bat Électrique.'],
+ ['Penking + Bushi donnent :',['Anubis','Jetragon','Grizzbolt','Lamball'],0,'Anubis, l’un des meilleurs ouvriers Handiwork du jeu.'],
+ ['Pourquoi capturer 10 Pals de la même espèce ?',['Pour un trophée seulement','Pour des bonus d’XP','Pour débloquer la monture','Ça ne sert à rien'],1,'Les bonus de capture continuent jusqu’à 10 captures par espèce.'],
+ ['Quel passif est à éviter sur un ouvrier ?',['Artisan','Serious','Slacker','Work Slave'],2,'Slacker réduit fortement la vitesse de travail.'],
+ ['Que fait une statue de l’aigle ?',['Soigne tes Pals','Sert de voyage rapide','Augmente la capture','Fait apparaître un boss'],1,'Active-les toutes : c’est ton réseau de voyage rapide.']
+];
+let qi=0,score=0,answered=false;
+const rq=()=>{
+ if(qi>=QZ.length){$('q').innerHTML=`<h3 style="font-size:30px">Score : ${score} / ${QZ.length}</h3><p>${score>=7?'Parfait, tu es prêt pour les îles de Palpagos.':score>=5?'Bien joué ! Relis les sections où tu as hésité.':'Repasse par le tuto pas à pas, puis retente.'}</p><button class="btn on" id="qAgain">Recommencer</button>`;return}
+ const q=QZ[qi];
+ $('q').innerHTML=`<div class="qmeta"><span>Question ${qi+1} / ${QZ.length}</span><span>Score ${score}</span></div><h3 style="margin-top:10px">${q[0]}</h3><div class="ans">${q[1].map((a,i)=>`<button data-i="${i}">${a}</button>`).join('')}</div><div class="expl" id="expl">${q[3]}</div><div style="margin-top:12px"><button class="btn on" id="qNext" hidden>Question suivante</button></div>`;
+ answered=false;
+};
+$('q').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='qAgain'){qi=0;score=0;rq();return}
+ if(b.id==='qNext'){qi++;rq();return}
+ if(answered||b.dataset.i===undefined)return;answered=true;
+ const q=QZ[qi],i=+b.dataset.i;
+ if(i===q[2])score++;
+ [...$('q').querySelectorAll('.ans button')].forEach((x,k)=>{if(k===q[2])x.classList.add('good');else if(k===i)x.classList.add('bad');x.disabled=true});
+ $('expl').classList.add('on');$('qNext').hidden=false;$('qNext').focus();
+});
+rq();
+
+/* ---------- GLOSSARY ---------- */
+const GL=[['Palbox','Cœur de ta base : stockage des Pals, zone de la base, réapparition.'],['Sphère Pal (Pal Sphere)','Objet pour capturer. Plusieurs paliers : Méga, Giga, Hyper, Ultra, Légendaire…'],['Alpha','Boss de terrain plus grand et plus fort, avec une barre de vie de boss.'],['Aptitude de travail (Work Suitability)','Ce que le Pal sait faire à la base, de niveau 1 à 4 ou plus.'],['Compétence partenaire (Partner Skill)','Capacité spéciale quand le Pal est dans ton équipe ou que tu le montes.'],['SAN','Le moral de tes Pals. Bas = travail lent et maladies.'],['Paldium','Ressource bleue pour les sphères et de nombreux objets.'],['Technologie ancienne (Ancient Technology)','Arbre de techno à points spéciaux, obtenus sur les boss.'],['Condensateur (Essence Condenser)','Fusionne des doublons pour ajouter des étoiles à un Pal.'],['Statue de pouvoir (Statue of Power)','Améliore la capture (effigies) et les stats des Pals (Âmes de Pal).'],['Grande statue de l’aigle','Point de voyage rapide.'],['Arbre-Monde (World Tree)','Zone de fin de jeu, avec un boss et ses modes Hard et Extreme.']];
+$('gloss').innerHTML=GL.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+
+/* ---------- export + hot reload ---------- */
+addEventListener('claude:export',e=>e.detail.setRows('#tipGrid',TIPS.map(t=>({Catégorie:t[0],Astuce:t[1],Détail:t[2]}))));
+window.claude?.hot?.snapshot?.(()=>({store}));
+}
+</script>
+</body>
+</html>
